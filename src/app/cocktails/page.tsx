@@ -7,18 +7,13 @@ import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import type { Metadata } from 'next'
 import { cocktailPageColors } from '@/theme/cocktails'
+import { CocktailFinder } from './CocktailFinder'
+import { RecipeCard, type Drink } from './RecipeCard'
 
 export const metadata: Metadata = {
   title: 'Thanksgiving Cocktail Menu',
   description: 'Thanksgiving cocktails and recipes for our gathering.',
   robots: { index: false, follow: false }
-}
-
-type Drink = {
-  name: string
-  note?: string
-  ingredients: string[]
-  method: string
 }
 
 const signatures: Drink[] = [
@@ -291,29 +286,6 @@ const inventory = [
   }
 ]
 
-function RecipeCard({ drink, featured = false }: { drink: Drink; featured?: boolean }) {
-  return (
-    <Card component="article" sx={{ height: '100%', borderTop: featured ? 3 : 1, borderTopColor: featured ? 'secondary.main' : 'divider', breakInside: 'avoid' }}>
-      <CardContent sx={{ p: { xs: 2.5, sm: 3 }, '&:last-child': { pb: { xs: 2.5, sm: 3 } } }}>
-        <Stack spacing={2}>
-          <Box>
-            <Typography component="h3" variant="h3">{drink.name}</Typography>
-            {drink.note && <Typography variant="overline">{drink.note}</Typography>}
-          </Box>
-          <Box component="ul" sx={{ m: 0, pl: 2.5, '& li + li': { mt: 0.5 } }}>
-            {drink.ingredients.map(ingredient => (
-              <Typography key={ingredient} component="li" variant="body2">{ingredient}</Typography>
-            ))}
-          </Box>
-          <Typography variant="body2" color="text.secondary" sx={{ borderTop: 1, borderColor: 'divider', pt: 1.5 }}>
-            {drink.method}
-          </Typography>
-        </Stack>
-      </CardContent>
-    </Card>
-  )
-}
-
 function CoffeeCard({ drink }: { drink: CoffeeDrink }) {
   const layers = coffeeLayers.filter(layer => (drink.parts[layer.key] ?? 0) > 0)
   const total = layers.reduce((sum, layer) => sum + (drink.parts[layer.key] ?? 0), 0)
@@ -409,18 +381,7 @@ export default function CocktailsPage() {
               </Link>
             ))}
           </Box>
-          <Stack component="section" aria-labelledby="signature-heading" spacing={2.5}>
-            <Typography id="signature-heading" component="h2" variant="h2">The signature three</Typography>
-            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
-              {signatures.map(drink => <RecipeCard key={drink.name} drink={drink} featured />)}
-            </Box>
-          </Stack>
-          <Stack component="section" aria-labelledby="bar-heading" spacing={2.5}>
-            <Typography id="bar-heading" component="h2" variant="h2">More from the bar</Typography>
-            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
-              {classics.map(drink => <RecipeCard key={drink.name} drink={drink} />)}
-            </Box>
-          </Stack>
+          <CocktailFinder signatures={signatures} classics={classics} />
           <Stack component="section" aria-labelledby="zero-heading" spacing={2.5}>
             <Typography id="zero-heading" component="h2" variant="h2">Zero-proof</Typography>
             <RecipeCard drink={zeroProof} />
