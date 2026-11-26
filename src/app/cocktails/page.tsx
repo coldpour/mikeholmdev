@@ -112,7 +112,15 @@ const sections = [
 const zeroProofDrinks = [
   {
     category: 'Coffee & espresso',
-    items: ['Espresso', 'Cappuccino', 'Latte', 'Americano', 'Filter coffee'],
+    items: [
+      'Espresso — A concentrated shot of coffee brewed under pressure.',
+      'Macchiato — Espresso marked with a small spoonful of milk foam.',
+      'Cortado — Equal parts espresso and warm steamed milk, with very little foam.',
+      'Cappuccino — Espresso, steamed milk and a generous layer of milk foam.',
+      'Latte — Espresso with plenty of steamed milk and a thin layer of foam.',
+      'Americano — Espresso diluted with hot water.',
+      'Filter coffee — Hot water brewed through ground coffee and a filter.'
+    ],
     note: 'Freshly made to order.'
   },
   {
