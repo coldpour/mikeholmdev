@@ -11,10 +11,15 @@ import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import { useState } from 'react'
+import { withBasePath } from '@/app/paths'
 import { RecipeCard, type Drink } from './RecipeCard'
 import { emptyFilters, filterGroups, matchesCocktail, type FilterKey, type Filters } from './cocktailFilters'
 
 type CocktailFinderProps = { signatures: Drink[]; classics: Drink[] }
+
+function detailHref(drink: Drink) {
+  return drink.name === 'Old-Fashioned' ? withBasePath('/cocktails/old-fashioned/') : undefined
+}
 
 export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
   const [query, setQuery] = useState('')
@@ -57,7 +62,7 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
       <Stack component="section" aria-labelledby="signature-heading" spacing={2.5}>
         <Typography id="signature-heading" component="h2" variant="h2">The signature three</Typography>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
-          {signatures.map(drink => <RecipeCard key={drink.name} drink={drink} featured />)}
+          {signatures.map(drink => <RecipeCard key={drink.name} drink={drink} featured href={detailHref(drink)} />)}
         </Box>
       </Stack>
       <Accordion
@@ -137,7 +142,7 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
             {chosen && (
               <Stack spacing={1}>
                 <Typography role="status" variant="overline">Your surprise pick</Typography>
-                <RecipeCard drink={chosen} featured />
+                <RecipeCard drink={chosen} featured href={detailHref(chosen)} />
               </Stack>
             )}
             {results.length === 0 && (
@@ -159,7 +164,7 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
         <Typography id="bar-heading" component="h2" variant="h2">{isFiltered ? 'Matching cocktails' : 'More from the bar'}</Typography>
         {displayed.length > 0 ? (
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
-            {displayed.map(drink => <RecipeCard key={drink.name} drink={drink} featured={signatures.some(signature => signature.name === drink.name)} />)}
+            {displayed.map(drink => <RecipeCard key={drink.name} drink={drink} featured={signatures.some(signature => signature.name === drink.name)} href={detailHref(drink)} />)}
           </Box>
         ) : (
           <Typography color="text.secondary" variant="body2">No matching cocktails. Remove a filter or clear your search.</Typography>

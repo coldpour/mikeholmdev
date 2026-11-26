@@ -1,5 +1,6 @@
 import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
+import CardActionArea from '@mui/material/CardActionArea'
 import CardContent from '@mui/material/CardContent'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
@@ -11,9 +12,8 @@ export type Drink = {
   method: string
 }
 
-export function RecipeCard({ drink, featured = false }: { drink: Drink; featured?: boolean }) {
-  return (
-    <Card component="article" sx={{ height: '100%', borderTop: featured ? 3 : 1, borderTopColor: featured ? 'secondary.main' : 'divider', breakInside: 'avoid' }}>
+export function RecipeCard({ drink, featured = false, href }: { drink: Drink; featured?: boolean; href?: string }) {
+  const content = (
       <CardContent sx={{ p: { xs: 2.5, sm: 3 }, '&:last-child': { pb: { xs: 2.5, sm: 3 } } }}>
         <Stack spacing={2}>
           <Box>
@@ -28,8 +28,17 @@ export function RecipeCard({ drink, featured = false }: { drink: Drink; featured
           <Typography variant="body2" color="text.secondary" sx={{ borderTop: 1, borderColor: 'divider', pt: 1.5 }}>
             {drink.method}
           </Typography>
+          {href && <Typography variant="body2" color="secondary.main" sx={{ fontWeight: 700 }}>Explore Old-Fashioned variations →</Typography>}
         </Stack>
       </CardContent>
+  )
+  return (
+    <Card component="article" sx={{ height: '100%', borderTop: featured ? 3 : 1, borderTopColor: featured ? 'secondary.main' : 'divider', breakInside: 'avoid' }}>
+      {href ? (
+        <CardActionArea component="a" href={href} sx={{ height: '100%', display: 'flex', alignItems: 'flex-start', justifyContent: 'flex-start', textAlign: 'left', color: 'inherit', '& .MuiCardContent-root': { width: '100%' }, '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'secondary.main', outlineOffset: -2 } }}>
+          {content}
+        </CardActionArea>
+      ) : content}
     </Card>
   )
 }
