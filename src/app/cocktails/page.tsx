@@ -93,10 +93,10 @@ const zeroProof: Drink = {
 }
 
 const sections = [
-  { id: 'signature-heading', label: 'Signature cocktails' },
-  { id: 'bar-heading', label: 'More cocktails' },
-  { id: 'zero-heading', label: 'Zero-proof' },
-  { id: 'inventory-heading', label: 'Behind the bar' }
+  { id: 'signature-heading', label: 'Signature', fullLabel: 'Signature cocktails' },
+  { id: 'bar-heading', label: 'Cocktails', fullLabel: 'More cocktails' },
+  { id: 'zero-heading', label: 'Zero-proof', fullLabel: 'Zero-proof' },
+  { id: 'inventory-heading', label: 'Bottles', fullLabel: 'Behind the bar' }
 ]
 
 const inventory = [
@@ -157,7 +157,7 @@ export default function CocktailsPage() {
   return (
     <Box component="main" sx={{ ...cocktailPageColors, minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary', py: { xs: 3, sm: 5, md: 8 } }}>
       <Container maxWidth="lg">
-        <Stack spacing={{ xs: 4, md: 6 }} sx={{ '& h2[id]': { scrollMarginTop: { xs: 16, sm: 10 } } }}>
+        <Stack spacing={{ xs: 4, md: 6 }} sx={{ '& h2[id]': { scrollMarginTop: '72px' } }}>
           <Stack component="header" spacing={2} sx={{ alignItems: 'center', textAlign: 'center', borderBlock: 1, borderColor: 'var(--cocktail-gold)', bgcolor: 'var(--cocktail-header)', px: 1, py: { xs: 4, md: 6 } }}>
             <Typography component="h1" variant="h1" sx={{ overflowWrap: 'anywhere', maxWidth: '100%', color: 'secondary.main' }}>Thanksgiving</Typography>
             <Typography component="p" variant="h2" color="text.primary">Cocktail Menu</Typography>
@@ -172,12 +172,11 @@ export default function CocktailsPage() {
               bgcolor: 'background.default',
               borderBottom: 1,
               borderColor: 'divider',
-              py: 1.5,
-              display: 'flex',
-              flexWrap: 'wrap',
+              py: 0.5,
+              display: 'grid',
+              gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
               alignItems: 'center',
-              justifyContent: 'center',
-              gap: 1,
+              gap: { xs: 0, sm: 1 },
               '@media print': { display: 'none' }
             }}
           >
@@ -185,25 +184,27 @@ export default function CocktailsPage() {
               <Link
                 key={section.id}
                 href={`#${section.id}`}
-                color="text.primary"
+                aria-label={section.fullLabel}
+                color="secondary.main"
                 variant="body2"
                 underline="none"
                 sx={{
-                  display: 'inline-flex',
+                  display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  minHeight: 44,
-                  px: 1.5,
-                  py: 1,
-                  border: 1,
-                  borderColor: 'divider',
+                  height: '44px',
+                  minWidth: 0,
+                  px: { xs: 0, sm: 1 },
+                  fontWeight: 700,
+                  typography: { xs: 'caption', sm: 'body2' },
+                  whiteSpace: 'nowrap',
                   borderRadius: 1,
-                  bgcolor: 'background.paper',
-                  '&:hover': { color: 'secondary.main', borderColor: 'secondary.main' },
-                  '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 }
+                  '&:hover': { bgcolor: 'var(--cocktail-header)' },
+                  '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 }
                 }}
               >
-                {section.label}
+                <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>{section.label}</Box>
+                <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>{section.fullLabel}</Box>
               </Link>
             ))}
           </Box>

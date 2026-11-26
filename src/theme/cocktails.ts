@@ -1,26 +1,15 @@
-// Local CSS variable overrides: the portfolio's theme remains unchanged.
-// Match the root theme's data color-scheme selector for dark mode.
+// A light, autumn-inspired menu, independent of the portfolio's color scheme.
 export const cocktailPageColors = {
-  '--mui-palette-background-default': '#f5e3cc',
-  '--mui-palette-background-paper': '#fff6e7',
-  '--mui-palette-text-primary': '#402719',
-  '--mui-palette-text-secondary': '#714b35',
-  '--mui-palette-primary-main': '#795119',
-  '--mui-palette-secondary-main': '#963e25',
-  '--mui-palette-divider': '#d5ae85',
-  '--cocktail-gold': '#b77a32',
-  '--cocktail-header': '#edcfaa',
-  'html[data-dark] &': {
-    '--mui-palette-background-default': '#281a16',
-    '--mui-palette-background-paper': '#38261e',
-    '--mui-palette-text-primary': '#fff0da',
-    '--mui-palette-text-secondary': '#e0bda1',
-    '--mui-palette-primary-main': '#e9b86a',
-    '--mui-palette-secondary-main': '#f0a275',
-    '--mui-palette-divider': '#79523b',
-    '--cocktail-gold': '#bd884d',
-    '--cocktail-header': '#4a2c20'
-  },
+  colorScheme: 'light',
+  '--mui-palette-background-default': '#fbf6ed',
+  '--mui-palette-background-paper': '#fffdf8',
+  '--mui-palette-text-primary': '#302923',
+  '--mui-palette-text-secondary': '#62584e',
+  '--mui-palette-primary-main': '#58613e',
+  '--mui-palette-secondary-main': '#9b3e25',
+  '--mui-palette-divider': '#e0d2be',
+  '--cocktail-gold': '#bc843c',
+  '--cocktail-header': '#f5e8d5',
   '& .MuiCard-root': {
     backgroundImage: 'none'
   },
