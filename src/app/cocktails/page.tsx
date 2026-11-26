@@ -109,20 +109,32 @@ const sections = [
   { id: 'inventory-heading', label: 'Bottles', fullLabel: 'Behind the bar' }
 ]
 
+type CoffeeLayer = 'coffee' | 'milk' | 'foam' | 'water'
+
+type CoffeeDrink = {
+  name: string
+  description: string
+  parts: Partial<Record<CoffeeLayer, number>>
+}
+
+const coffeeLayers: { key: CoffeeLayer; label: string }[] = [
+  { key: 'coffee', label: 'Coffee' },
+  { key: 'milk', label: 'Steamed milk' },
+  { key: 'foam', label: 'Milk foam' },
+  { key: 'water', label: 'Hot water' }
+]
+
+const coffeeMenu: CoffeeDrink[] = [
+  { name: 'Espresso', description: 'A concentrated shot of coffee brewed under pressure.', parts: { coffee: 1 } },
+  { name: 'Macchiato', description: 'Espresso marked with a small spoonful of milk foam.', parts: { coffee: 4, foam: 1 } },
+  { name: 'Cortado', description: 'Equal parts espresso and warm steamed milk, with very little foam.', parts: { coffee: 1, milk: 1 } },
+  { name: 'Cappuccino', description: 'Espresso, steamed milk and a generous layer of milk foam.', parts: { coffee: 1, milk: 1, foam: 1 } },
+  { name: 'Latte', description: 'Espresso with plenty of steamed milk and a thin layer of foam.', parts: { coffee: 1, milk: 3, foam: 0.5 } },
+  { name: 'Americano', description: 'Espresso diluted with hot water.', parts: { coffee: 1, water: 3 } },
+  { name: 'Filter coffee', description: 'Hot water brewed through ground coffee and a filter.', parts: { coffee: 1 } }
+]
+
 const zeroProofDrinks = [
-  {
-    category: 'Coffee & espresso',
-    items: [
-      'Espresso — A concentrated shot of coffee brewed under pressure.',
-      'Macchiato — Espresso marked with a small spoonful of milk foam.',
-      'Cortado — Equal parts espresso and warm steamed milk, with very little foam.',
-      'Cappuccino — Espresso, steamed milk and a generous layer of milk foam.',
-      'Latte — Espresso with plenty of steamed milk and a thin layer of foam.',
-      'Americano — Espresso diluted with hot water.',
-      'Filter coffee — Hot water brewed through ground coffee and a filter.'
-    ],
-    note: 'Freshly made to order.'
-  },
   {
     category: 'Mixers & juices',
     items: [
@@ -220,6 +232,46 @@ function RecipeCard({ drink, featured = false }: { drink: Drink; featured?: bool
   )
 }
 
+function CoffeeCard({ drink }: { drink: CoffeeDrink }) {
+  const layers = coffeeLayers.filter(layer => (drink.parts[layer.key] ?? 0) > 0)
+  const total = layers.reduce((sum, layer) => sum + (drink.parts[layer.key] ?? 0), 0)
+  // The illustration normalizes the fill height to show ratios, not serving sizes.
+  let bottom = 84
+  const segments = layers.map(layer => {
+    const height = 64 * (drink.parts[layer.key] ?? 0) / total
+    bottom -= height
+    return { ...layer, y: bottom, height }
+  })
+  const ratio = layers.map(layer => {
+    const parts = drink.parts[layer.key] ?? 0
+    return `${parts === 0.5 ? '½' : parts} ${layer.label.toLowerCase()}`
+  }).join(' : ')
+
+  return (
+    <Card component="article" sx={{ height: '100%', breakInside: 'avoid' }}>
+      <CardContent>
+        <Stack spacing={1.5}>
+          <Typography component="h4" variant="h3" color="secondary.main">{drink.name}</Typography>
+          <Box sx={{ display: 'grid', gridTemplateColumns: '96px minmax(0, 1fr)', alignItems: 'center', gap: 2 }}>
+            <Box component="svg" viewBox="0 0 110 104" aria-hidden="true" sx={{ width: '100%', height: 'auto', display: 'block' }}>
+              <path d="M82 30 H92 A13 13 0 0 1 92 56 H82" fill="none" stroke="var(--coffee-outline)" strokeWidth="3" />
+              {segments.map(segment => (
+                <rect key={segment.key} x="14" y={segment.y} width="68" height={segment.height} fill={`var(--coffee-${segment.key})`} />
+              ))}
+              <path d="M14 12 V74 Q14 88 28 88 H68 Q82 88 82 74 V12" fill="none" stroke="var(--coffee-outline)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M8 94 H89" stroke="var(--coffee-outline)" strokeWidth="2" strokeLinecap="round" />
+            </Box>
+            <Stack spacing={0.5}>
+              <Typography variant="body2">{drink.description}</Typography>
+              <Typography variant="caption" color="text.secondary">{ratio}</Typography>
+            </Stack>
+          </Box>
+        </Stack>
+      </CardContent>
+    </Card>
+  )
+}
+
 export default function CocktailsPage() {
   return (
     <Box component="main" sx={{ ...cocktailPageColors, minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary', py: { xs: 3, sm: 5, md: 8 } }}>
@@ -290,6 +342,23 @@ export default function CocktailsPage() {
           <Stack component="section" aria-labelledby="zero-heading" spacing={2.5}>
             <Typography id="zero-heading" component="h2" variant="h2">Zero-proof</Typography>
             <RecipeCard drink={zeroProof} />
+            <Stack component="section" aria-labelledby="coffee-heading" spacing={2}>
+              <Box>
+                <Typography id="coffee-heading" component="h3" variant="h3">Coffee &amp; espresso</Typography>
+                <Typography variant="body2" color="text.secondary">Freshly made to order. Illustrations show approximate proportions, not cup sizes.</Typography>
+              </Box>
+              <Stack direction="row" useFlexGap flexWrap="wrap" spacing={2}>
+                {coffeeLayers.map(layer => (
+                  <Stack key={layer.key} direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+                    <Box aria-hidden="true" sx={{ width: 14, height: 14, border: 1, borderColor: 'var(--coffee-outline)', borderRadius: 0.5, bgcolor: `var(--coffee-${layer.key})` }} />
+                    <Typography variant="caption">{layer.label}</Typography>
+                  </Stack>
+                ))}
+              </Stack>
+              <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
+                {coffeeMenu.map(drink => <CoffeeCard key={drink.name} drink={drink} />)}
+              </Box>
+            </Stack>
             <Typography component="h3" variant="h3">Available mixers &amp; non-alcoholic drinks</Typography>
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, gap: 2.5 }}>
               {zeroProofDrinks.map(group => (

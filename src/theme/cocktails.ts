@@ -10,6 +10,11 @@ export const cocktailPageColors = {
   '--mui-palette-divider': '#e0d2be',
   '--cocktail-gold': '#bc843c',
   '--cocktail-header': '#f5e8d5',
+  '--coffee-coffee': '#6c3c26',
+  '--coffee-milk': '#dfb87f',
+  '--coffee-foam': '#fff9e8',
+  '--coffee-water': '#b7dce0',
+  '--coffee-outline': '#80674f',
   '& .MuiCard-root': {
     backgroundImage: 'none'
   },
