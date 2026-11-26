@@ -48,6 +48,12 @@ const signatures: Drink[] = [
 
 const classics: Drink[] = [
   {
+    name: 'Espresso Martini',
+    note: 'Rich · silky · caffeinated',
+    ingredients: ['1½ oz Grey Goose vodka', '¾ oz Kahlúa', '1 oz freshly brewed espresso', '¼ oz simple syrup (optional, to taste)'],
+    method: 'Brew the espresso and let it cool slightly. Shake all ingredients vigorously with ice for 15–20 seconds, then fine-strain into a chilled coupe for a foamy top.'
+  },
+  {
     name: 'Rye Sazerac-style',
     ingredients: ['2 oz rye', '¼ oz simple syrup', '3–4 dashes Peychaud’s bitters'],
     method: 'Stir with ice, strain into a chilled glass and finish with a lemon twist. No absinthe rinse.'
@@ -104,6 +110,11 @@ const sections = [
 ]
 
 const zeroProofDrinks = [
+  {
+    category: 'Coffee & espresso',
+    items: ['Espresso', 'Cappuccino', 'Latte', 'Americano', 'Filter coffee'],
+    note: 'Freshly made to order.'
+  },
   {
     category: 'Mixers & juices',
     items: [
