@@ -158,7 +158,7 @@ const inventory = [
   },
   {
     category: 'Gin, vodka & tequila',
-    bottles: ['Bombay Sapphire Gin', 'Grey Goose Vodka', 'Reposado Tequila', 'Calvados']
+    bottles: ['Bombay Sapphire Gin', 'Grey Goose Vodka', 'Calabazos Reposado Tequila']
   },
   {
     category: 'Liqueurs & aperitifs',
