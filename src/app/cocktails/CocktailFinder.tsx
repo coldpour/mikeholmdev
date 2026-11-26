@@ -1,11 +1,12 @@
 'use client'
 
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
+import Accordion from '@mui/material/Accordion'
+import AccordionDetails from '@mui/material/AccordionDetails'
+import AccordionSummary from '@mui/material/AccordionSummary'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
 import Chip from '@mui/material/Chip'
-import Collapse from '@mui/material/Collapse'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
@@ -49,17 +50,37 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
     setPick(pool[Math.floor(Math.random() * pool.length)].name)
   }
 
-  const groups = [
-    { id: 'signature-heading', title: 'The signature three', drinks: featured, featured: true },
-    { id: 'bar-heading', title: 'More from the bar', drinks: other, featured: false }
-  ]
+  const displayed = isFiltered ? results : classics
 
   return (
     <Stack spacing={{ xs: 4, md: 6 }}>
-      <Card component="section" aria-labelledby="finder-heading" sx={{ '@media print': { display: 'none' } }}>
-        <CardContent>
+      <Stack component="section" aria-labelledby="signature-heading" spacing={2.5}>
+        <Typography id="signature-heading" component="h2" variant="h2">The signature three</Typography>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
+          {signatures.map(drink => <RecipeCard key={drink.name} drink={drink} featured />)}
+        </Box>
+      </Stack>
+      <Accordion
+        expanded={expanded}
+        onChange={(_, next) => setExpanded(next)}
+        disableGutters
+        elevation={0}
+        sx={{ bgcolor: 'background.paper', backgroundImage: 'none', border: 1, borderColor: 'divider', borderRadius: 1, '&::before': { display: 'none' }, '@media print': { display: 'none' } }}
+      >
+        <AccordionSummary
+          id="finder-heading"
+          aria-controls="finder-content"
+          expandIcon={<ExpandMoreIcon sx={{ color: 'secondary.main' }} />}
+        >
+          <Stack spacing={0.5}>
+            <Typography variant="h3" color="secondary.main">Find your cocktail</Typography>
+            <Typography variant="body2" color="text.secondary">
+              {isFiltered ? `${results.length} of ${signatures.length + classics.length} cocktails match` : 'Search, filter or surprise me'}
+            </Typography>
+          </Stack>
+        </AccordionSummary>
+        <AccordionDetails>
           <Stack spacing={2}>
-            <Typography id="finder-heading" component="h2" variant="h3" color="secondary.main">Find your cocktail</Typography>
             <Stack spacing={0.75}>
               <Typography component="label" htmlFor="cocktail-search" variant="body2" sx={{ fontWeight: 600 }}>
                 Search cocktails or ingredients
@@ -76,23 +97,12 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
               />
             </Stack>
             <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1 }}>
-              <Button
-                variant="outlined"
-                color="secondary"
-                aria-expanded={expanded}
-                aria-controls="cocktail-filter-options"
-                onClick={() => setExpanded(current => !current)}
-                sx={{ textTransform: 'none' }}
-              >
-                {expanded ? 'Hide filters' : 'Filters'}{selectedCount ? ` (${selectedCount})` : ''}
-              </Button>
               <Button variant="outlined" color="secondary" disabled={!results.length} onClick={surprise} sx={{ textTransform: 'none' }}>
                 Surprise me
               </Button>
               {isFiltered && <Button color="secondary" onClick={clear} sx={{ textTransform: 'none' }}>Clear all</Button>}
             </Box>
-            <Collapse in={expanded}>
-              <Stack id="cocktail-filter-options" spacing={2}>
+            <Stack spacing={2}>
                 {filterGroups.map(group => (
                   <Box key={group.key} role="group" aria-labelledby={`filter-${group.key}`}>
                     <Typography id={`filter-${group.key}`} variant="body2" sx={{ fontWeight: 700, mb: 1 }}>{group.label}</Typography>
@@ -120,15 +130,7 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
                   </Box>
                 ))}
                 <Typography variant="caption" color="text.secondary">Choose any options within a group; different groups narrow the results together.</Typography>
-              </Stack>
-            </Collapse>
-            {!expanded && selectedCount > 0 && (
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
-                {filterGroups.flatMap(group => filters[group.key].map(value => (
-                  <Chip key={`${group.key}-${value}`} label={value} size="small" variant="outlined" onDelete={() => toggle(group.key, value)} />
-                )))}
-              </Box>
-            )}
+            </Stack>
             <Typography role="status" variant="body2" color="text.secondary">
               {results.length} of {signatures.length + classics.length} cocktails{isFiltered ? ' match' : ' available'}
             </Typography>
@@ -142,20 +144,27 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
               <Typography variant="body2">No matching cocktails. Remove a filter or clear your search to see more options.</Typography>
             )}
           </Stack>
-        </CardContent>
-      </Card>
-      {groups.map(group => (
-        <Stack key={group.id} component="section" aria-labelledby={group.id} spacing={2.5}>
-          <Typography id={group.id} component="h2" variant="h2">{group.title}</Typography>
-          {group.drinks.length > 0 ? (
-            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: group.featured ? 'repeat(3, minmax(0, 1fr))' : 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
-              {group.drinks.map(drink => <RecipeCard key={drink.name} drink={drink} featured={group.featured} />)}
-            </Box>
-          ) : (
-            <Typography color="text.secondary" variant="body2">No matches in this section.</Typography>
-          )}
-        </Stack>
-      ))}
+        </AccordionDetails>
+      </Accordion>
+      {isFiltered && !expanded && (
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, alignItems: 'center' }}>
+          {query.trim() && <Chip label={query} size="small" variant="outlined" onDelete={() => { setQuery(''); setPick(null) }} />}
+          {filterGroups.flatMap(group => filters[group.key].map(value => (
+            <Chip key={`${group.key}-${value}`} label={value} size="small" variant="outlined" onDelete={() => toggle(group.key, value)} />
+          )))}
+          <Button color="secondary" onClick={clear} sx={{ textTransform: 'none' }}>Clear all</Button>
+        </Box>
+      )}
+      <Stack component="section" aria-labelledby="bar-heading" spacing={2.5}>
+        <Typography id="bar-heading" component="h2" variant="h2">{isFiltered ? 'Matching cocktails' : 'More from the bar'}</Typography>
+        {displayed.length > 0 ? (
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
+            {displayed.map(drink => <RecipeCard key={drink.name} drink={drink} featured={signatures.some(signature => signature.name === drink.name)} />)}
+          </Box>
+        ) : (
+          <Typography color="text.secondary" variant="body2">No matching cocktails. Remove a filter or clear your search.</Typography>
+        )}
+      </Stack>
     </Stack>
   )
 }
