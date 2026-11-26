@@ -141,6 +141,7 @@ const zeroProofDrinks = [
       'Lemonade',
       'Spindrift — Lemon, Lime, Blood Orange Tangerine',
       'Orange juice',
+      'Suja Mighty Dozen Green Juice',
       'Club soda',
       'Oat milk'
     ]
