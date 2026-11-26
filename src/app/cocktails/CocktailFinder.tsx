@@ -60,15 +60,21 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
         <CardContent>
           <Stack spacing={2}>
             <Typography id="finder-heading" component="h2" variant="h3" color="secondary.main">Find your cocktail</Typography>
-            <TextField
-              fullWidth
-              size="small"
-              type="search"
-              label="Search cocktails or ingredients"
-              value={query}
-              onChange={event => { setQuery(event.target.value); setPick(null) }}
-              sx={{ '& .MuiOutlinedInput-notchedOutline': { borderColor: 'divider' } }}
-            />
+            <Stack spacing={0.75}>
+              <Typography component="label" htmlFor="cocktail-search" variant="body2" sx={{ fontWeight: 600 }}>
+                Search cocktails or ingredients
+              </Typography>
+              <TextField
+                id="cocktail-search"
+                fullWidth
+                size="small"
+                type="search"
+                placeholder="e.g. gin, lime, honey"
+                value={query}
+                onChange={event => { setQuery(event.target.value); setPick(null) }}
+                sx={{ '& .MuiOutlinedInput-notchedOutline': { borderColor: 'divider' } }}
+              />
+            </Stack>
             <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1 }}>
               <Button
                 variant="outlined"
