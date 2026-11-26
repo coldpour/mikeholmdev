@@ -248,8 +248,7 @@ export default function CocktailsPage() {
             </Box>
           </Stack>
           <Stack component="footer" spacing={1} sx={{ textAlign: 'center', borderTop: 1, borderColor: 'divider', pt: 3 }}>
-            <Typography variant="body1">Cheers to good food &amp; good company.</Typography>
-            <Typography variant="body2" color="text.secondary">All recipes are for one drink. Simple syrup: equal parts sugar and water.</Typography>
+            <Typography variant="body1">We’re grateful for your company! Thanks for celebrating with us</Typography>
           </Stack>
         </Stack>
       </Container>
