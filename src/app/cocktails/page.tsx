@@ -31,8 +31,12 @@ const signatures: Drink[] = [
   {
     name: 'Old-Fashioned',
     note: 'Rich · timeless · spirit-forward',
-    ingredients: ['2 oz bourbon or rye', '¼ oz simple syrup', '2–3 dashes Peychaud’s or Angostura bitters'],
-    method: 'Stir with ice and serve over a large ice cube.'
+    ingredients: [
+      '2 oz bourbon or rye',
+      '¼ oz simple syrup or maple syrup',
+      '2–3 dashes bitters of your choice: Angostura, aromatic, orange, Peychaud’s or black walnut (if available)'
+    ],
+    method: 'Stir with ice and serve over a large ice cube. Try maple syrup with black walnut bitters for an autumn twist.'
   },
   {
     name: 'Broken Plane',
@@ -159,6 +163,18 @@ const inventory = [
   {
     category: 'Liqueurs & aperitifs',
     bottles: ['Amaro Nonino', 'J. Brant Triple Sec', 'Kahlúa', 'St-Germain', 'Aperol']
+  },
+  {
+    category: 'Bitters & sweeteners',
+    bottles: [
+      'Angostura aromatic bitters',
+      'Aromatic bitters',
+      'Orange bitters',
+      'Peychaud’s bitters',
+      'Black walnut bitters (if available)',
+      'Maple syrup',
+      'Simple syrup'
+    ]
   }
 ]
 
