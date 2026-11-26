@@ -6,6 +6,7 @@ import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import type { Metadata } from 'next'
+import { cocktailPageColors } from '@/theme/cocktails'
 
 export const metadata: Metadata = {
   title: 'Thanksgiving Cocktail Menu',
@@ -154,14 +155,12 @@ function RecipeCard({ drink, featured = false }: { drink: Drink; featured?: bool
 
 export default function CocktailsPage() {
   return (
-    <Box component="main" sx={{ minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary', py: { xs: 3, sm: 5, md: 8 } }}>
+    <Box component="main" sx={{ ...cocktailPageColors, minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary', py: { xs: 3, sm: 5, md: 8 } }}>
       <Container maxWidth="lg">
         <Stack spacing={{ xs: 4, md: 6 }} sx={{ '& h2[id]': { scrollMarginTop: { xs: 16, sm: 10 } } }}>
-          <Stack component="header" spacing={2} sx={{ alignItems: 'center', textAlign: 'center', borderBlock: 1, borderColor: 'divider', py: { xs: 4, md: 6 } }}>
-            <Typography variant="overline">Gather &amp; give thanks</Typography>
-            <Typography component="h1" variant="h1" sx={{ overflowWrap: 'anywhere', maxWidth: '100%' }}>Thanksgiving</Typography>
-            <Typography component="p" variant="h2" color="secondary.main">Cocktail Menu</Typography>
-            <Typography color="text.secondary" variant="body1">Good food. Good company. Something delicious to sip.</Typography>
+          <Stack component="header" spacing={2} sx={{ alignItems: 'center', textAlign: 'center', borderBlock: 1, borderColor: 'var(--cocktail-gold)', bgcolor: 'var(--cocktail-header)', px: 1, py: { xs: 4, md: 6 } }}>
+            <Typography component="h1" variant="h1" sx={{ overflowWrap: 'anywhere', maxWidth: '100%', color: 'secondary.main' }}>Thanksgiving</Typography>
+            <Typography component="p" variant="h2" color="text.primary">Cocktail Menu</Typography>
           </Stack>
           <Box
             component="nav"
