@@ -48,6 +48,36 @@ const signatures: Drink[] = [
 
 const classics: Drink[] = [
   {
+    name: 'Hot Toddy',
+    note: 'Warm · comforting · honey & lemon',
+    ingredients: ['1½ oz bourbon', '½ oz fresh lemon juice', '2 tsp honey', '4 oz hot English Breakfast tea'],
+    method: 'Stir together in a warm mug.'
+  },
+  {
+    name: 'Gold Rush',
+    note: 'Rich · bright · honeyed',
+    ingredients: ['2 oz bourbon', '¾ oz lemon juice', '¾ oz honey syrup'],
+    method: 'Shake with ice and strain over a large ice cube. For honey syrup, mix equal parts honey and warm water.'
+  },
+  {
+    name: 'Bee’s Knees',
+    note: 'Botanical · citrusy · floral',
+    ingredients: ['2 oz Bombay Sapphire gin', '¾ oz lemon juice', '¾ oz honey syrup'],
+    method: 'Shake with ice and strain into a coupe. For honey syrup, mix equal parts honey and warm water.'
+  },
+  {
+    name: 'Sweet & Spicy Rum Toddy',
+    note: 'Warm · autumn spice',
+    ingredients: ['1½ oz Myers’s dark rum', '4 oz hot Good Earth Sweet & Spicy caffeine-free tea', '½ oz lemon juice', '1–2 tsp honey, to taste'],
+    method: 'Stir together in a warm mug.'
+  },
+  {
+    name: 'Green Tea Elderflower Collins',
+    note: 'Light · floral · refreshing',
+    ingredients: ['1½ oz gin', '½ oz St-Germain', '2 oz chilled green tea', '½ oz lemon juice', '1 oz club soda'],
+    method: 'Shake everything except the soda with ice. Pour over fresh ice and top with soda.'
+  },
+  {
     name: 'Espresso Martini',
     note: 'Rich · silky · caffeinated',
     ingredients: ['1½ oz Grey Goose vodka', '¾ oz Kahlúa', '1 oz freshly brewed espresso', '¼ oz simple syrup (optional, to taste)'],
@@ -134,6 +164,31 @@ const coffeeMenu: CoffeeDrink[] = [
   { name: 'Filter coffee', description: 'Hot water brewed through ground coffee and a filter.', parts: { coffee: 1 } }
 ]
 
+const teaMenu = [
+  {
+    category: 'Green, black & pu-erh tea',
+    items: [
+      'Green tea',
+      'Stash English Breakfast',
+      'Smith Changwon 7801 Shu (ripe) Pu-erh',
+      'Smith Mengsong Zheng (raw) Pu-erh'
+    ],
+    note: 'Contains caffeine.'
+  },
+  {
+    category: 'Herbal tea & coffee alternatives',
+    items: [
+      'Celestial Seasonings Sleepytime (without valerian)',
+      'Celestial Seasonings Sleepytime with valerian',
+      'Good Earth Sweet & Spicy (caffeine-free)',
+      'Smith No. 45 Peppermint',
+      'Smith No. 54 Golden Light',
+      'Dandy Blend'
+    ],
+    note: 'Honey available. Avoid combining valerian with alcohol.'
+  }
+]
+
 const zeroProofDrinks = [
   {
     category: 'Mixers & juices',
@@ -205,6 +260,7 @@ const inventory = [
       'Peychaud’s bitters',
       'Black walnut bitters',
       'Maple syrup',
+      'Honey',
       'Simple syrup'
     ]
   }
@@ -358,6 +414,26 @@ export default function CocktailsPage() {
               </Stack>
               <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
                 {coffeeMenu.map(drink => <CoffeeCard key={drink.name} drink={drink} />)}
+              </Box>
+            </Stack>
+            <Stack component="section" aria-labelledby="tea-heading" spacing={2}>
+              <Typography id="tea-heading" component="h3" variant="h3">Tea &amp; herbal drinks</Typography>
+              <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, gap: 2.5 }}>
+                {teaMenu.map(group => (
+                  <Card component="section" key={group.category} sx={{ breakInside: 'avoid' }}>
+                    <CardContent>
+                      <Stack spacing={1.5}>
+                        <Typography component="h4" variant="h3" color="secondary.main">{group.category}</Typography>
+                        <Box component="ul" sx={{ m: 0, pl: 2.5, '& li + li': { mt: 1 } }}>
+                          {group.items.map(item => (
+                            <Typography component="li" variant="body2" key={item}>{item}</Typography>
+                          ))}
+                        </Box>
+                        <Typography variant="body2" color="text.secondary">{group.note}</Typography>
+                      </Stack>
+                    </CardContent>
+                  </Card>
+                ))}
               </Box>
             </Stack>
             <Typography component="h3" variant="h3">Available mixers &amp; non-alcoholic drinks</Typography>
