@@ -34,7 +34,7 @@ const signatures: Drink[] = [
     ingredients: [
       '2 oz bourbon or rye',
       '¼ oz simple syrup or maple syrup',
-      '2–3 dashes bitters of your choice: Angostura, aromatic, orange, Peychaud’s or black walnut (if available)'
+      '2–3 dashes bitters of your choice: Angostura, Fee Brothers aromatic (cinnamon-forward), orange, Peychaud’s or black walnut'
     ],
     method: 'Stir with ice and serve over a large ice cube. Try maple syrup with black walnut bitters for an autumn twist.'
   },
@@ -168,10 +168,10 @@ const inventory = [
     category: 'Bitters & sweeteners',
     bottles: [
       'Angostura aromatic bitters',
-      'Aromatic bitters',
+      'Fee Brothers aromatic bitters (cinnamon-forward)',
       'Orange bitters',
       'Peychaud’s bitters',
-      'Black walnut bitters (if available)',
+      'Black walnut bitters',
       'Maple syrup',
       'Simple syrup'
     ]
