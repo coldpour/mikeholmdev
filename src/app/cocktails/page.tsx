@@ -99,6 +99,38 @@ const sections = [
   { id: 'inventory-heading', label: 'Bottles', fullLabel: 'Behind the bar' }
 ]
 
+const zeroProofDrinks = [
+  {
+    category: 'Mixers & juices',
+    items: [
+      'Lemonade',
+      'Spindrift — Lemon, Lime, Blood Orange Tangerine',
+      'Orange juice',
+      'Club soda',
+      'Oat milk'
+    ]
+  },
+  {
+    category: 'Non-alcoholic beer',
+    items: [
+      'Budweiser Zero',
+      'Space Dust NA IPA',
+      'Reuben’s Brews Party On NA IPA',
+      'Blue Moon Non-Alcoholic',
+      'Fremont NA IPA'
+    ]
+  },
+  {
+    category: 'Apple cider',
+    items: ['Still apple cider', 'Sparkling apple cider']
+  },
+  {
+    category: 'BUBBL’R antioxidant sparkling water',
+    items: ['Watermelon Lime Smash’r', 'Tropical Dream’r'],
+    note: 'Contains caffeine — 69 mg per can.'
+  }
+]
+
 const inventory = [
   {
     category: 'Bourbon',
@@ -121,7 +153,7 @@ const inventory = [
     bottles: ['Myers’s Dark Rum', 'Bacardi Gold', 'Bacardi White']
   },
   {
-    category: 'Gin, vodka, tequila & brandy',
+    category: 'Gin, vodka & tequila',
     bottles: ['Bombay Sapphire Gin', 'Grey Goose Vodka', 'Reposado Tequila', 'Calvados']
   },
   {
@@ -223,6 +255,24 @@ export default function CocktailsPage() {
           <Stack component="section" aria-labelledby="zero-heading" spacing={2.5}>
             <Typography id="zero-heading" component="h2" variant="h2">Zero-proof</Typography>
             <RecipeCard drink={zeroProof} />
+            <Typography component="h3" variant="h3">Available mixers &amp; non-alcoholic drinks</Typography>
+            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, gap: 2.5 }}>
+              {zeroProofDrinks.map(group => (
+                <Card component="section" key={group.category} sx={{ breakInside: 'avoid' }}>
+                  <CardContent>
+                    <Stack spacing={1.5}>
+                      <Typography component="h4" variant="h3" color="secondary.main">{group.category}</Typography>
+                      <Box component="ul" sx={{ m: 0, pl: 2.5, '& li + li': { mt: 1 } }}>
+                        {group.items.map(item => (
+                          <Typography component="li" variant="body2" key={item}>{item}</Typography>
+                        ))}
+                      </Box>
+                      {group.note && <Typography variant="body2" color="text.secondary">{group.note}</Typography>}
+                    </Stack>
+                  </CardContent>
+                </Card>
+              ))}
+            </Box>
           </Stack>
           <Stack component="section" aria-labelledby="inventory-heading" spacing={2.5}>
             <Box>
