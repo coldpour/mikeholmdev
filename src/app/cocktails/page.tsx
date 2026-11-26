@@ -89,13 +89,37 @@ const classics: Drink[] = [
     method: 'Stir with ice, strain into a chilled glass and finish with a lemon twist. No absinthe rinse.'
   },
   {
-    name: 'Lemon Margarita',
-    ingredients: ['2 oz tequila', '¾ oz triple sec', '¾ oz lemon juice', '¼ oz simple syrup'],
-    method: 'Shake with ice and serve over ice.'
+    name: 'Margarita',
+    ingredients: ['2 oz reposado tequila', '¾ oz triple sec', '¾ oz fresh lime juice', '¼ oz simple syrup (optional)'],
+    method: 'Shake with ice and serve over fresh ice. Lemon juice also works if limes run out.'
   },
   {
-    name: 'Lemon Daiquiri',
-    ingredients: ['2 oz white rum', '¾ oz lemon juice', '½ oz simple syrup'],
+    name: 'Classic Daiquiri',
+    ingredients: ['2 oz white rum', '¾ oz fresh lime juice', '½ oz simple syrup'],
+    method: 'Shake with ice and strain into a chilled glass. Lemon juice also works if limes run out.'
+  },
+  {
+    name: 'Gimlet',
+    note: 'Crisp · botanical · lime',
+    ingredients: ['2 oz Bombay Sapphire gin', '¾ oz fresh lime juice', '½ oz simple syrup'],
+    method: 'Shake with ice and strain into a chilled coupe.'
+  },
+  {
+    name: 'Canchánchara',
+    note: 'Cuban-inspired · honey · lime',
+    ingredients: ['2 oz Bacardi Gold', '¾ oz fresh lime juice', '¾ oz honey syrup'],
+    method: 'Shake with ice and strain over fresh ice. For honey syrup, mix equal parts honey and warm water.'
+  },
+  {
+    name: 'Tequila Ranch Water',
+    note: 'Light · sparkling · citrus',
+    ingredients: ['1½ oz reposado tequila', '½ oz fresh lime juice', '3–4 oz club soda or lime Spindrift'],
+    method: 'Build over ice and stir gently.'
+  },
+  {
+    name: 'Green Garden Gimlet',
+    note: 'Herbal · tart · green juice',
+    ingredients: ['1½ oz gin', '1½ oz Suja Mighty Dozen Green Juice', '½ oz fresh lime juice', '¼ oz simple syrup (optional)'],
     method: 'Shake with ice and strain into a chilled glass.'
   },
   {
@@ -196,6 +220,7 @@ const zeroProofDrinks = [
       'Lemonade',
       'Spindrift — Lemon, Lime, Blood Orange Tangerine',
       'Orange juice',
+      'Fresh lemons and limes',
       'Suja Mighty Dozen Green Juice',
       'Club soda',
       'Oat milk'
