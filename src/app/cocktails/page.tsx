@@ -404,7 +404,7 @@ export default function CocktailsPage() {
                 <Typography id="coffee-heading" component="h3" variant="h3">Coffee &amp; espresso</Typography>
                 <Typography variant="body2" color="text.secondary">Freshly made to order. Illustrations show approximate proportions, not cup sizes.</Typography>
               </Box>
-              <Stack direction="row" useFlexGap flexWrap="wrap" spacing={2}>
+              <Stack direction="row" useFlexGap spacing={2} sx={{ flexWrap: 'wrap' }}>
                 {coffeeLayers.map(layer => (
                   <Stack key={layer.key} direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
                     <Box aria-hidden="true" sx={{ width: 14, height: 14, border: 1, borderColor: 'var(--coffee-outline)', borderRadius: 0.5, bgcolor: `var(--coffee-${layer.key})` }} />
