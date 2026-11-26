@@ -2,6 +2,7 @@ import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Container from '@mui/material/Container'
+import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import type { Metadata } from 'next'
@@ -90,6 +91,44 @@ const zeroProof: Drink = {
   method: 'Pour over ice, stir gently and adjust to taste.'
 }
 
+const sections = [
+  { id: 'signature-heading', label: 'Signature cocktails' },
+  { id: 'bar-heading', label: 'More cocktails' },
+  { id: 'zero-heading', label: 'Zero-proof' },
+  { id: 'inventory-heading', label: 'Behind the bar' }
+]
+
+const inventory = [
+  {
+    category: 'Bourbon',
+    bottles: [
+      'Barrell Bourbon 10-Year Anniversary Blend',
+      'Barrell Bourbon Single Barrel Cask Strength',
+      'Russell’s Reserve Private Barrel Selection Single Barrel Straight Bourbon',
+      'Stagg Jr.'
+    ]
+  },
+  {
+    category: 'Rye whiskey',
+    bottles: [
+      'Rittenhouse Rye (100 proof)',
+      'Rare Character Single Barrel Series Straight Rye Whiskey'
+    ]
+  },
+  {
+    category: 'Rum',
+    bottles: ['Myers’s Dark Rum', 'Bacardi Gold', 'Bacardi White']
+  },
+  {
+    category: 'Gin, vodka, tequila & brandy',
+    bottles: ['Bombay Sapphire Gin', 'Grey Goose Vodka', 'Reposado Tequila', 'Calvados']
+  },
+  {
+    category: 'Liqueurs & aperitifs',
+    bottles: ['Amaro Nonino', 'J. Brant Triple Sec', 'Kahlúa', 'St-Germain', 'Aperol']
+  }
+]
+
 function RecipeCard({ drink, featured = false }: { drink: Drink; featured?: boolean }) {
   return (
     <Card component="article" sx={{ height: '100%', borderTop: featured ? 3 : 1, borderTopColor: featured ? 'secondary.main' : 'divider', breakInside: 'avoid' }}>
@@ -117,13 +156,58 @@ export default function CocktailsPage() {
   return (
     <Box component="main" sx={{ minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary', py: { xs: 3, sm: 5, md: 8 } }}>
       <Container maxWidth="lg">
-        <Stack spacing={{ xs: 4, md: 6 }}>
+        <Stack spacing={{ xs: 4, md: 6 }} sx={{ '& h2[id]': { scrollMarginTop: { xs: 16, sm: 10 } } }}>
           <Stack component="header" spacing={2} sx={{ alignItems: 'center', textAlign: 'center', borderBlock: 1, borderColor: 'divider', py: { xs: 4, md: 6 } }}>
             <Typography variant="overline">Gather &amp; give thanks</Typography>
             <Typography component="h1" variant="h1" sx={{ overflowWrap: 'anywhere', maxWidth: '100%' }}>Thanksgiving</Typography>
             <Typography component="p" variant="h2" color="secondary.main">Cocktail Menu</Typography>
             <Typography color="text.secondary" variant="body1">Good food. Good company. Something delicious to sip.</Typography>
           </Stack>
+          <Box
+            component="nav"
+            aria-label="Cocktail menu sections"
+            sx={{
+              position: 'sticky',
+              top: 0,
+              zIndex: 1,
+              bgcolor: 'background.default',
+              borderBottom: 1,
+              borderColor: 'divider',
+              py: 1.5,
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 1,
+              '@media print': { display: 'none' }
+            }}
+          >
+            {sections.map(section => (
+              <Link
+                key={section.id}
+                href={`#${section.id}`}
+                color="text.primary"
+                variant="body2"
+                underline="none"
+                sx={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  minHeight: 44,
+                  px: 1.5,
+                  py: 1,
+                  border: 1,
+                  borderColor: 'divider',
+                  borderRadius: 1,
+                  bgcolor: 'background.paper',
+                  '&:hover': { color: 'secondary.main', borderColor: 'secondary.main' },
+                  '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: 2 }
+                }}
+              >
+                {section.label}
+              </Link>
+            ))}
+          </Box>
           <Stack component="section" aria-labelledby="signature-heading" spacing={2.5}>
             <Typography id="signature-heading" component="h2" variant="h2">The signature three</Typography>
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
@@ -139,6 +223,30 @@ export default function CocktailsPage() {
           <Stack component="section" aria-labelledby="zero-heading" spacing={2.5}>
             <Typography id="zero-heading" component="h2" variant="h2">Zero-proof</Typography>
             <RecipeCard drink={zeroProof} />
+          </Stack>
+          <Stack component="section" aria-labelledby="inventory-heading" spacing={2.5}>
+            <Box>
+              <Typography id="inventory-heading" component="h2" variant="h2">Behind the bar</Typography>
+              <Typography variant="body1" color="text.secondary" sx={{ mt: 1 }}>
+                Our bottle selection, organized by spirit.
+              </Typography>
+            </Box>
+            <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
+              {inventory.map(group => (
+                <Card component="section" key={group.category} sx={{ breakInside: 'avoid' }}>
+                  <CardContent>
+                    <Stack spacing={1.5}>
+                      <Typography component="h3" variant="h3" color="secondary.main">{group.category}</Typography>
+                      <Box component="ul" sx={{ m: 0, pl: 2.5, '& li + li': { mt: 1 } }}>
+                        {group.bottles.map(bottle => (
+                          <Typography component="li" variant="body2" key={bottle}>{bottle}</Typography>
+                        ))}
+                      </Box>
+                    </Stack>
+                  </CardContent>
+                </Card>
+              ))}
+            </Box>
           </Stack>
           <Stack component="footer" spacing={1} sx={{ textAlign: 'center', borderTop: 1, borderColor: 'divider', pt: 3 }}>
             <Typography variant="body1">Cheers to good food &amp; good company.</Typography>
