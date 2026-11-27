@@ -15,7 +15,8 @@ export const filterGroups: { key: FilterKey; label: string; options: string[] }[
       "Vodka",
       "Rum",
       "Aperol",
-      "Elderflower liqueur"
+      "Elderflower liqueur",
+      "No base spirit"
     ]
   },
   {
@@ -66,6 +67,7 @@ export const emptyFilters: Filters = { spirit: [], flavor: [], ingredient: [] }
 
 // Recipe-specific tags distinguish base spirits from modifiers (e.g. Aperol in a Paper Plane).
 const tags: Record<string, Filters> = {
+  "Bitters & Soda": { spirit: ["No base spirit"], flavor: ["Refreshing","Sparkling","Bittersweet","Citrus"], ingredient: ["Bitters","Club soda","Lemon","Lime","Simple syrup"] },
   "Paper Plane": { spirit: ["Bourbon"], flavor: ["Citrus","Bittersweet"], ingredient: ["Lemon","Aperol","Amaro"] },
   "Old-Fashioned": { spirit: ["Bourbon","Rye"], flavor: ["Spirit-forward","Sweet","Spiced"], ingredient: ["Maple","Simple syrup","Bitters"] },
   "Broken Plane": { spirit: ["Gin"], flavor: ["Citrus","Floral","Bittersweet"], ingredient: ["Lemon","Elderflower","Aperol"] },
@@ -81,7 +83,7 @@ const tags: Record<string, Filters> = {
   "Gimlet": { spirit: ["Gin"], flavor: ["Citrus","Refreshing","Herbal","Sour"], ingredient: ["Lime","Simple syrup"] },
   "Canchánchara": { spirit: ["Rum"], flavor: ["Citrus","Sweet","Sour"], ingredient: ["Lime","Honey"] },
   "Tequila Ranch Water": { spirit: ["Tequila"], flavor: ["Refreshing","Sparkling","Citrus"], ingredient: ["Lime","Club soda","Spindrift"] },
-  "Green Garden Gimlet": { spirit: ["Gin"], flavor: ["Herbal","Citrus","Refreshing","Sour"], ingredient: ["Lime","Green juice","Simple syrup"] },
+  "Green Garden Gimlet": { spirit: ["Gin"], flavor: ["Herbal","Citrus","Refreshing","Sour"], ingredient: ["Lime","Green juice","Simple syrup","Bitters"] },
   "French 75-ish": { spirit: ["Gin"], flavor: ["Sparkling","Refreshing","Citrus"], ingredient: ["Lemon","Apple cider","Simple syrup"] },
   "Harvest Rum Fizz": { spirit: ["Rum"], flavor: ["Refreshing","Sparkling","Citrus"], ingredient: ["Apple cider","Lemon","Club soda"] },
   "Elderflower Spritz": { spirit: ["Elderflower liqueur"], flavor: ["Floral","Sparkling","Refreshing","Citrus"], ingredient: ["Elderflower","Lemon","Club soda","Spindrift"] },

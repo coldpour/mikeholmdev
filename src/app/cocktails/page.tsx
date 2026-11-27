@@ -29,7 +29,7 @@ const signatures: Drink[] = [
     ingredients: [
       '2 oz bourbon or rye',
       '¼ oz simple syrup or maple syrup',
-      '2–3 dashes bitters of your choice: Angostura, Fee Brothers aromatic (cinnamon-forward), orange, Peychaud’s or black walnut',
+      '2–3 dashes bitters of your choice (see the bitters guide behind the bar)',
       'Luxardo maraschino cherry, for garnish'
     ],
     method: 'Stir with ice and serve over a large ice cube. Try maple syrup with black walnut bitters for an autumn twist.'
@@ -43,6 +43,12 @@ const signatures: Drink[] = [
 ]
 
 const classics: Drink[] = [
+  {
+    name: 'Bitters & Soda',
+    note: 'Very low alcohol · dry · sparkling',
+    ingredients: ['6 oz club soda', '2 dashes bitters of your choice', 'Lemon or lime wedge', '¼ oz simple syrup (optional)'],
+    method: 'Build over ice and stir gently. Contains alcohol from cocktail bitters; not zero-proof.'
+  },
   {
     name: 'Hot Toddy',
     note: 'Warm · comforting · honey & lemon',
@@ -81,7 +87,7 @@ const classics: Drink[] = [
   },
   {
     name: 'Rye Sazerac-style',
-    ingredients: ['2 oz rye', '¼ oz simple syrup', '3–4 dashes Peychaud’s bitters'],
+    ingredients: ['2 oz rye', '¼ oz simple syrup', '3–4 dashes Peychaud’s or Scrappy’s Orleans bitters'],
     method: 'Stir with ice, strain into a chilled glass and finish with a lemon twist. No absinthe rinse.'
   },
   {
@@ -115,7 +121,7 @@ const classics: Drink[] = [
   {
     name: 'Green Garden Gimlet',
     note: 'Herbal · tart · green juice',
-    ingredients: ['1½ oz gin', '1½ oz Suja Mighty Dozen Green Juice', '½ oz fresh lime juice', '¼ oz simple syrup (optional)'],
+    ingredients: ['1½ oz gin', '1½ oz Suja Mighty Dozen Green Juice', '½ oz fresh lime juice', '¼ oz simple syrup (optional)', '1 dash Scrappy’s celery bitters (optional)'],
     method: 'Shake with ice and strain into a chilled glass.'
   },
   {
@@ -273,13 +279,8 @@ const inventory = [
     bottles: ['Amaro Nonino', 'J. Brant Triple Sec', 'Kahlúa', 'St-Germain', 'Aperol']
   },
   {
-    category: 'Bitters, sweeteners & garnishes',
+    category: 'Sweeteners & garnishes',
     bottles: [
-      'Angostura aromatic bitters',
-      'Fee Brothers aromatic bitters (cinnamon-forward)',
-      'Orange bitters',
-      'Peychaud’s bitters',
-      'Black walnut bitters',
       'Maple syrup',
       'Honey',
       'Honey syrup',
@@ -287,6 +288,19 @@ const inventory = [
       'Luxardo maraschino cherries'
     ]
   }
+]
+
+const bittersGuide = [
+  { name: 'Angostura aromatic', profile: 'Classic warm spice and herbal bitterness', pairings: 'Old-Fashioned, rum cocktails, hot toddy' },
+  { name: 'Fee Brothers aromatic', profile: 'Cinnamon-forward baking spice', pairings: 'Maple Old-Fashioned, Sweet & Spicy Rum Toddy' },
+  { name: 'Scrappy’s Aromatic', profile: 'Balanced spice and dry bitterness', pairings: 'Old-Fashioned, dark rum, Bitters & Soda' },
+  { name: 'The Bitter Housewife Aromatic', profile: 'Dried cherry, ginger, walnut and warm baking spice', pairings: 'Maple Old-Fashioned, dark rum, Harvest Rum Fizz' },
+  { name: 'Angostura orange', profile: 'Spiced orange and citrus peel', pairings: 'The Holm Old-Fashioned, Margarita, Gimlet' },
+  { name: 'Scrappy’s Orange', profile: 'Fragrant fresh orange peel and gentian bitterness', pairings: 'Margarita, Gimlet, Broken Plane, Old-Fashioned' },
+  { name: 'Peychaud’s', profile: 'Floral, lightly sweet anise', pairings: 'Rye Sazerac-style, Bitters & Soda' },
+  { name: 'Scrappy’s Orleans', profile: 'Anise, citrus, cinnamon and floral finish', pairings: 'Rye Sazerac-style, rye Old-Fashioned, dark rum' },
+  { name: 'Black walnut', profile: 'Earthy, toasted nuts', pairings: 'Maple Old-Fashioned, Harvest Rum Fizz' },
+  { name: 'Scrappy’s Celery', profile: 'Dry, savory, green and vegetal', pairings: 'Green Garden Gimlet, Margarita, Tequila Ranch Water' }
 ]
 
 function CoffeeCard({ drink }: { drink: CoffeeDrink }) {
@@ -467,6 +481,25 @@ export default function CocktailsPage() {
                 </Card>
               ))}
             </Box>
+            <Stack component="section" aria-labelledby="bitters-heading" spacing={2}>
+              <Box>
+                <Typography id="bitters-heading" component="h3" variant="h3">Bitters guide</Typography>
+                <Typography variant="body2" color="text.secondary">Start with 1–2 dashes. Try a few drops in plain soda to compare flavors.</Typography>
+              </Box>
+              <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' }, gap: 2 }}>
+                {bittersGuide.map(bitter => (
+                  <Card component="article" key={bitter.name} sx={{ breakInside: 'avoid' }}>
+                    <CardContent>
+                      <Stack spacing={1}>
+                        <Typography component="h4" variant="h3" color="secondary.main">{bitter.name}</Typography>
+                        <Typography variant="body2">{bitter.profile}</Typography>
+                        <Typography variant="body2" color="text.secondary">Try in: {bitter.pairings}</Typography>
+                      </Stack>
+                    </CardContent>
+                  </Card>
+                ))}
+              </Box>
+            </Stack>
           </Stack>
           <Stack component="footer" spacing={1} sx={{ textAlign: 'center', borderTop: 1, borderColor: 'divider', pt: 3 }}>
             <Typography variant="body1">We’re grateful for your company! Thanks for celebrating with us</Typography>
