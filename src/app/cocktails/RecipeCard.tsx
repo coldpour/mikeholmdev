@@ -12,7 +12,7 @@ export type Drink = {
   method: string
 }
 
-export function RecipeCard({ drink, featured = false, href }: { drink: Drink; featured?: boolean; href?: string }) {
+export function RecipeCard({ drink, featured = false, href, showMethod = true }: { drink: Drink; featured?: boolean; href?: string; showMethod?: boolean }) {
   const content = (
       <CardContent sx={{ p: { xs: 2.5, sm: 3 }, '&:last-child': { pb: { xs: 2.5, sm: 3 } } }}>
         <Stack spacing={2}>
@@ -25,9 +25,11 @@ export function RecipeCard({ drink, featured = false, href }: { drink: Drink; fe
               <Typography key={ingredient} component="li" variant="body2">{ingredient}</Typography>
             ))}
           </Box>
-          <Typography variant="body2" color="text.secondary" sx={{ borderTop: 1, borderColor: 'divider', pt: 1.5 }}>
-            {drink.method}
-          </Typography>
+          {showMethod && (
+            <Typography variant="body2" color="text.secondary" sx={{ borderTop: 1, borderColor: 'divider', pt: 1.5 }}>
+              {drink.method}
+            </Typography>
+          )}
           {href && <Typography variant="body2" color="secondary.main" sx={{ fontWeight: 700 }}>Explore Old-Fashioned variations →</Typography>}
         </Stack>
       </CardContent>

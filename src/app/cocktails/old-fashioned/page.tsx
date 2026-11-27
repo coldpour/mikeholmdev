@@ -1,6 +1,4 @@
 import Box from '@mui/material/Box'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
 import Container from '@mui/material/Container'
 import Link from '@mui/material/Link'
 import Stack from '@mui/material/Stack'
@@ -17,6 +15,13 @@ export const metadata: Metadata = {
 }
 
 const method = 'Stir with ice for 20–30 seconds and strain over a large ice cube.'
+
+const holm: Drink = {
+  name: 'The Holm Old-Fashioned',
+  note: 'Bold · rye spice · aromatic · orange',
+  ingredients: ['2 oz rye whiskey', '¼ oz maple syrup', '5 dashes Angostura aromatic bitters', '2 dashes Angostura orange bitters'],
+  method
+}
 
 const classic: Drink = {
   name: 'Classic Old-Fashioned',
@@ -52,13 +57,6 @@ const variations: Drink[] = [
   }
 ]
 
-const whiskeys = [
-  { name: 'Russell’s Reserve Private Barrel Selection', description: 'Our suggested starting point for maple and walnut; caramel, oak and vanilla make a good match.' },
-  { name: 'Barrell Bourbon 10-Year Anniversary Blend', description: 'Try for a more mature oak profile.' },
-  { name: 'Stagg Jr.', description: 'Bold and intense. Adjust maple syrup toward ⅓ oz if needed.' },
-  { name: 'Rittenhouse Rye (100 proof)', description: 'A drier, spicier choice that pairs well with orange bitters.' }
-]
-
 export default function OldFashionedPage() {
   return (
     <Box component="main" sx={{ ...cocktailPageColors, minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary', py: { xs: 3, sm: 5, md: 8 } }}>
@@ -69,33 +67,18 @@ export default function OldFashionedPage() {
           </Link>
           <Stack component="header" spacing={2} sx={{ alignItems: 'center', textAlign: 'center', borderBlock: 1, borderColor: 'var(--cocktail-gold)', bgcolor: 'var(--cocktail-header)', px: 2, py: { xs: 4, md: 6 } }}>
             <Typography component="h1" variant="h1" sx={{ color: 'secondary.main', overflowWrap: 'anywhere' }}>Old-Fashioned</Typography>
-            <Typography variant="body1">A classic recipe and four ways to make it your own.</Typography>
+            <Typography variant="body2">All variations are garnished with a Luxardo maraschino cherry.</Typography>
           </Stack>
+          <RecipeCard drink={holm} featured showMethod={false} />
           <Stack component="section" aria-labelledby="classic-heading" spacing={2}>
             <Typography id="classic-heading" component="h2" variant="h2">The classic</Typography>
-            <RecipeCard drink={classic} featured />
+            <RecipeCard drink={classic} featured showMethod={false} />
           </Stack>
           <Stack component="section" aria-labelledby="variations-heading" spacing={2.5}>
             <Typography id="variations-heading" component="h2" variant="h2">Black walnut bitters combinations</Typography>
-            <Typography variant="body2" color="text.secondary">Start with 2–3 total dashes of bitters. Orange brightens the walnut, Angostura adds depth, and Fee Brothers aromatic brings cinnamon and baking spice.</Typography>
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, gap: 2.5 }}>
-              {variations.map(drink => <RecipeCard key={drink.name} drink={drink} featured={drink.name === 'Thanksgiving Old-Fashioned'} />)}
+              {variations.map(drink => <RecipeCard key={drink.name} drink={drink} featured={drink.name === 'Thanksgiving Old-Fashioned'} showMethod={false} />)}
             </Box>
-          </Stack>
-          <Stack component="section" aria-labelledby="whiskey-heading" spacing={2}>
-            <Typography id="whiskey-heading" component="h2" variant="h2">Choose your whiskey</Typography>
-            <Card>
-              <CardContent>
-                <Stack spacing={2}>
-                  {whiskeys.map(whiskey => (
-                    <Box key={whiskey.name}>
-                      <Typography component="h3" variant="h3">{whiskey.name}</Typography>
-                      <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>{whiskey.description}</Typography>
-                    </Box>
-                  ))}
-                </Stack>
-              </CardContent>
-            </Card>
           </Stack>
           <Box component="footer" sx={{ textAlign: 'center', borderTop: 1, borderColor: 'divider', pt: 3 }}>
             <Link href={withBasePath('/cocktails/')} color="secondary.main">← Return to the full Thanksgiving menu</Link>

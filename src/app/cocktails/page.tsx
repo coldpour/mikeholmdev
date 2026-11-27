@@ -29,7 +29,8 @@ const signatures: Drink[] = [
     ingredients: [
       '2 oz bourbon or rye',
       '¼ oz simple syrup or maple syrup',
-      '2–3 dashes bitters of your choice: Angostura, Fee Brothers aromatic (cinnamon-forward), orange, Peychaud’s or black walnut'
+      '2–3 dashes bitters of your choice: Angostura, Fee Brothers aromatic (cinnamon-forward), orange, Peychaud’s or black walnut',
+      'Luxardo maraschino cherry, for garnish'
     ],
     method: 'Stir with ice and serve over a large ice cube. Try maple syrup with black walnut bitters for an autumn twist.'
   },
@@ -52,13 +53,13 @@ const classics: Drink[] = [
     name: 'Gold Rush',
     note: 'Rich · bright · honeyed',
     ingredients: ['2 oz bourbon', '¾ oz lemon juice', '¾ oz honey syrup'],
-    method: 'Shake with ice and strain over a large ice cube. For honey syrup, mix equal parts honey and warm water.'
+    method: 'Shake with ice and strain over a large ice cube.'
   },
   {
     name: 'Bee’s Knees',
     note: 'Botanical · citrusy · floral',
     ingredients: ['2 oz Bombay Sapphire gin', '¾ oz lemon juice', '¾ oz honey syrup'],
-    method: 'Shake with ice and strain into a coupe. For honey syrup, mix equal parts honey and warm water.'
+    method: 'Shake with ice and strain into a coupe.'
   },
   {
     name: 'Sweet & Spicy Rum Toddy',
@@ -103,7 +104,7 @@ const classics: Drink[] = [
     name: 'Canchánchara',
     note: 'Cuban-inspired · honey · lime',
     ingredients: ['2 oz Bacardi Gold', '¾ oz fresh lime juice', '¾ oz honey syrup'],
-    method: 'Shake with ice and strain over fresh ice. For honey syrup, mix equal parts honey and warm water.'
+    method: 'Shake with ice and strain over fresh ice.'
   },
   {
     name: 'Tequila Ranch Water',
@@ -272,7 +273,7 @@ const inventory = [
     bottles: ['Amaro Nonino', 'J. Brant Triple Sec', 'Kahlúa', 'St-Germain', 'Aperol']
   },
   {
-    category: 'Bitters & sweeteners',
+    category: 'Bitters, sweeteners & garnishes',
     bottles: [
       'Angostura aromatic bitters',
       'Fee Brothers aromatic bitters (cinnamon-forward)',
@@ -281,7 +282,9 @@ const inventory = [
       'Black walnut bitters',
       'Maple syrup',
       'Honey',
-      'Simple syrup'
+      'Honey syrup',
+      'Simple syrup',
+      'Luxardo maraschino cherries'
     ]
   }
 ]
