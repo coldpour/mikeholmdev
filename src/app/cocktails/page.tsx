@@ -109,12 +109,6 @@ const classics: Drink[] = [
     method: 'Shake with ice and strain into a coupe.'
   },
   {
-    name: 'Bitters & Soda',
-    note: 'Very low alcohol · dry · sparkling',
-    ingredients: ['6 oz club soda', '2 dashes bitters of your choice', 'Lemon or lime wedge', '¼ oz simple syrup (optional)'],
-    method: 'Build over ice and stir gently. Contains alcohol from cocktail bitters; not zero-proof.'
-  },
-  {
     name: 'Hot Toddy',
     note: 'Warm · comforting · honey & lemon',
     ingredients: ['1½ oz bourbon', '½ oz fresh lemon juice', '2 tsp honey', '4 oz hot English Breakfast tea'],
@@ -207,6 +201,12 @@ const classics: Drink[] = [
     name: 'Aperol Cider Spritz',
     ingredients: ['1½ oz Aperol', '3 oz sparkling cider', '1 oz club soda'],
     method: 'Build over ice and stir gently.'
+  },
+  {
+    name: 'Bitters & Soda',
+    note: 'Very low alcohol · dry · sparkling',
+    ingredients: ['6 oz club soda', '2 dashes bitters of your choice', 'Lemon or lime wedge', '¼ oz simple syrup (optional)'],
+    method: 'Build over ice and stir gently. Contains alcohol from cocktail bitters; not zero-proof.'
   }
 ]
 
