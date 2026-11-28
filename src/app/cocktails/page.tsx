@@ -30,7 +30,7 @@ const signatures: Drink[] = [
   },
 {
   "name": "Crimson Hour",
-  "note": "House signature · bittersweet · bright citrus",
+  "note": "Bittersweet · bright citrus",
   "ingredients": [
     "1½ oz gin",
     "½ oz Aperol",

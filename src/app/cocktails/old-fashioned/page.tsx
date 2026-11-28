@@ -51,7 +51,7 @@ const variations: Drink[] = [
   },
   {
     name: 'Autumn Old-Fashioned',
-    note: 'House pick · balanced autumn spice',
+    note: 'Balanced autumn spice',
     ingredients: ['2 oz Russell’s Reserve Private Barrel bourbon', '¼ oz maple syrup', '1 dash black walnut bitters', '1 dash orange bitters', '1 dash Fee Brothers aromatic bitters'],
     method
   }
