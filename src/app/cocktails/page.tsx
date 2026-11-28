@@ -44,6 +44,12 @@ const signatures: Drink[] = [
 ]
 
 const classics: Drink[] = [
+  {
+    name: 'Green Garden Gimlet',
+    note: 'Herbal · tart · green juice',
+    ingredients: ['1½ oz gin', '1½ oz Suja Mighty Dozen Green Juice', '½ oz fresh lime juice', '¼ oz simple syrup (optional)', '1 dash Scrappy’s celery bitters (optional)'],
+    method: 'Shake with ice and strain into a chilled glass.'
+  },
 {
   "name": "Blood Orange Margarita",
   "note": "Tart · juicy · agave",
@@ -115,12 +121,6 @@ const classics: Drink[] = [
     method: 'Stir together in a warm mug.'
   },
   {
-    name: 'Gold Rush',
-    note: 'Rich · bright · honeyed',
-    ingredients: ['2 oz bourbon', '¾ oz lemon juice', '¾ oz honey syrup'],
-    method: 'Shake with ice and strain over a large ice cube.'
-  },
-  {
     name: 'Bee’s Knees',
     note: 'Botanical · citrusy · floral',
     ingredients: ['2 oz Bombay Sapphire gin', '¾ oz lemon juice', '¾ oz honey syrup'],
@@ -178,12 +178,6 @@ const classics: Drink[] = [
     method: 'Build over ice and stir gently.'
   },
   {
-    name: 'Green Garden Gimlet',
-    note: 'Herbal · tart · green juice',
-    ingredients: ['1½ oz gin', '1½ oz Suja Mighty Dozen Green Juice', '½ oz fresh lime juice', '¼ oz simple syrup (optional)', '1 dash Scrappy’s celery bitters (optional)'],
-    method: 'Shake with ice and strain into a chilled glass.'
-  },
-  {
     name: 'French 75-ish',
     ingredients: ['1 oz gin', '½ oz lemon juice', '¼ oz simple syrup', '2–3 oz sparkling cider'],
     method: 'Shake the first three ingredients with ice, strain and top with cider.'
@@ -202,6 +196,12 @@ const classics: Drink[] = [
     name: 'Vodka Lemonade',
     ingredients: ['1½ oz vodka', '4 oz lemonade', 'Splash of club soda'],
     method: 'Build over ice and stir gently.'
+  },
+  {
+    name: 'Gold Rush',
+    note: 'Rich · bright · honeyed',
+    ingredients: ['2 oz bourbon', '¾ oz lemon juice', '¾ oz honey syrup'],
+    method: 'Shake with ice and strain over a large ice cube.'
   },
   {
     name: 'Aperol Cider Spritz',
