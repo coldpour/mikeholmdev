@@ -81,6 +81,8 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
           {signatures.map(drink => <RecipeCard key={drink.name} drink={drink} featured anchor href={detailHref(drink)} />)}
         </Box>
       </Stack>
+      <Stack component="section" aria-labelledby="bar-heading" spacing={2.5}>
+        <Typography id="bar-heading" component="h2" variant="h2">{isFiltered ? 'Matching cocktails' : 'More from the bar'}</Typography>
       <Accordion
         expanded={expanded}
         onChange={(_, next) => setExpanded(next)}
@@ -176,8 +178,6 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
           <Button color="secondary" onClick={clear} sx={{ textTransform: 'none' }}>Clear all</Button>
         </Box>
       )}
-      <Stack component="section" aria-labelledby="bar-heading" spacing={2.5}>
-        <Typography id="bar-heading" component="h2" variant="h2">{isFiltered ? 'Matching cocktails' : 'More from the bar'}</Typography>
         {displayed.length > 0 ? (
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
             {displayed.map(drink => <RecipeCard key={drink.name} drink={drink} anchor={!signatures.some(signature => signature.name === drink.name)} featured={signatures.some(signature => signature.name === drink.name)} href={detailHref(drink)} />)}
