@@ -12,7 +12,11 @@ export type Drink = {
   method: string
 }
 
-export function RecipeCard({ drink, featured = false, href, showMethod = true }: { drink: Drink; featured?: boolean; href?: string; showMethod?: boolean }) {
+export function recipeId(name: string) {
+  return 'drink-' + name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-$/, '')
+}
+
+export function RecipeCard({ drink, featured = false, href, showMethod = true, anchor = false }: { drink: Drink; featured?: boolean; href?: string; showMethod?: boolean; anchor?: boolean }) {
   const content = (
       <CardContent sx={{ p: { xs: 2.5, sm: 3 }, '&:last-child': { pb: { xs: 2.5, sm: 3 } } }}>
         <Stack spacing={2}>
@@ -35,7 +39,7 @@ export function RecipeCard({ drink, featured = false, href, showMethod = true }:
       </CardContent>
   )
   return (
-    <Card component="article" sx={{ height: '100%', borderTop: featured ? 3 : 1, borderTopColor: featured ? 'secondary.main' : 'divider', breakInside: 'avoid' }}>
+    <Card component="article" id={anchor ? recipeId(drink.name) : undefined} sx={{ height: '100%', borderTop: featured ? 3 : 1, borderTopColor: featured ? 'secondary.main' : 'divider', breakInside: 'avoid' }}>
       {href ? (
         <CardActionArea component="a" href={href} sx={{ height: '100%', display: 'flex', alignItems: 'flex-start', justifyContent: 'flex-start', textAlign: 'left', color: 'inherit', '& .MuiCardContent-root': { width: '100%' }, '&.Mui-focusVisible': { outline: '2px solid', outlineColor: 'secondary.main', outlineOffset: -2 } }}>
           {content}

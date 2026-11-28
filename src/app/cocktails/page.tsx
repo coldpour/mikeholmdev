@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography'
 import type { Metadata } from 'next'
 import { cocktailPageColors } from '@/theme/cocktails'
 import { CocktailFinder } from './CocktailFinder'
-import { RecipeCard, type Drink } from './RecipeCard'
+import { recipeId, RecipeCard, type Drink } from './RecipeCard'
 
 export const metadata: Metadata = {
   title: 'Thanksgiving Cocktail Menu',
@@ -291,16 +291,16 @@ const inventory = [
 ]
 
 const bittersGuide = [
-  { name: 'Angostura aromatic', profile: 'Classic warm spice and herbal bitterness', pairings: 'Old-Fashioned, rum cocktails, hot toddy' },
-  { name: 'Fee Brothers aromatic', profile: 'Cinnamon-forward baking spice', pairings: 'Maple Old-Fashioned, Sweet & Spicy Rum Toddy' },
-  { name: 'Scrappy’s Aromatic', profile: 'Balanced spice and dry bitterness', pairings: 'Old-Fashioned, dark rum, Bitters & Soda' },
-  { name: 'The Bitter Housewife Aromatic', profile: 'Dried cherry, ginger, walnut and warm baking spice', pairings: 'Maple Old-Fashioned, dark rum, Harvest Rum Fizz' },
-  { name: 'Angostura orange', profile: 'Spiced orange and citrus peel', pairings: 'The Holm Old-Fashioned, Margarita, Gimlet' },
-  { name: 'Scrappy’s Orange', profile: 'Fragrant fresh orange peel and gentian bitterness', pairings: 'Margarita, Gimlet, Broken Plane, Old-Fashioned' },
-  { name: 'Peychaud’s', profile: 'Floral, lightly sweet anise', pairings: 'Rye Sazerac-style, Bitters & Soda' },
-  { name: 'Scrappy’s Orleans', profile: 'Anise, citrus, cinnamon and floral finish', pairings: 'Rye Sazerac-style, rye Old-Fashioned, dark rum' },
-  { name: 'Black walnut', profile: 'Earthy, toasted nuts', pairings: 'Maple Old-Fashioned, Harvest Rum Fizz' },
-  { name: 'Scrappy’s Celery', profile: 'Dry, savory, green and vegetal', pairings: 'Green Garden Gimlet, Margarita, Tequila Ranch Water' }
+  { name: 'Angostura aromatic', profile: 'Classic warm spice and herbal bitterness', pairings: ["Old-Fashioned","Harvest Rum Fizz","Hot Toddy"] },
+  { name: 'Fee Brothers aromatic', profile: 'Cinnamon-forward baking spice', pairings: ["Old-Fashioned","Sweet & Spicy Rum Toddy"] },
+  { name: 'Scrappy’s Aromatic', profile: 'Balanced spice and dry bitterness', pairings: ["Old-Fashioned","Harvest Rum Fizz","Bitters & Soda"] },
+  { name: 'The Bitter Housewife Aromatic', profile: 'Dried cherry, ginger, walnut and warm baking spice', pairings: ["Old-Fashioned","Harvest Rum Fizz"] },
+  { name: 'Angostura orange', profile: 'Spiced orange and citrus peel', pairings: ["Old-Fashioned","Margarita","Gimlet"] },
+  { name: 'Scrappy’s Orange', profile: 'Fragrant fresh orange peel and gentian bitterness', pairings: ["Margarita","Gimlet","Broken Plane","Old-Fashioned"] },
+  { name: 'Peychaud’s', profile: 'Floral, lightly sweet anise', pairings: ["Rye Sazerac-style","Bitters & Soda"] },
+  { name: 'Scrappy’s Orleans', profile: 'Anise, citrus, cinnamon and floral finish', pairings: ["Rye Sazerac-style","Old-Fashioned","Harvest Rum Fizz"] },
+  { name: 'Black walnut', profile: 'Earthy, toasted nuts', pairings: ["Old-Fashioned","Harvest Rum Fizz"] },
+  { name: 'Scrappy’s Celery', profile: 'Dry, savory, green and vegetal', pairings: ["Green Garden Gimlet","Margarita","Tequila Ranch Water"] }
 ]
 
 function CoffeeCard({ drink }: { drink: CoffeeDrink }) {
@@ -347,7 +347,7 @@ export default function CocktailsPage() {
   return (
     <Box component="main" sx={{ ...cocktailPageColors, minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary', py: { xs: 3, sm: 5, md: 8 } }}>
       <Container maxWidth="lg">
-        <Stack spacing={{ xs: 4, md: 6 }} sx={{ '& h2[id]': { scrollMarginTop: '72px' } }}>
+        <Stack spacing={{ xs: 4, md: 6 }} sx={{ '& [id]': { scrollMarginTop: '72px' } }}>
           <Stack component="header" spacing={2} sx={{ alignItems: 'center', textAlign: 'center', borderBlock: 1, borderColor: 'var(--cocktail-gold)', bgcolor: 'var(--cocktail-header)', px: 1, py: { xs: 4, md: 6 } }}>
             <Typography component="h1" variant="h1" sx={{ overflowWrap: 'anywhere', maxWidth: '100%', color: 'secondary.main' }}>Thanksgiving</Typography>
             <Typography component="p" variant="h2" color="text.primary">Cocktail Menu</Typography>
@@ -406,6 +406,7 @@ export default function CocktailsPage() {
               <Box>
                 <Typography id="coffee-heading" component="h3" variant="h3">Coffee &amp; espresso</Typography>
                 <Typography variant="body2" color="text.secondary">Freshly made to order. Illustrations show approximate proportions, not cup sizes.</Typography>
+                <Typography variant="body2"><Link color="secondary.main" href="#sweeteners-heading">Available syrups &amp; sweeteners</Link> · <Link color="secondary.main" href="#drink-espresso-martini">Espresso Martini</Link></Typography>
               </Box>
               <Stack direction="row" useFlexGap spacing={2} sx={{ flexWrap: 'wrap' }}>
                 {coffeeLayers.map(layer => (
@@ -439,7 +440,7 @@ export default function CocktailsPage() {
                 ))}
               </Box>
             </Stack>
-            <Typography component="h3" variant="h3">Available mixers &amp; non-alcoholic drinks</Typography>
+            <Typography id="mixers-heading" component="h3" variant="h3">Available mixers &amp; non-alcoholic drinks</Typography>
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, gap: 2.5 }}>
               {zeroProofDrinks.map(group => (
                 <Card component="section" key={group.category} sx={{ breakInside: 'avoid' }}>
@@ -462,7 +463,7 @@ export default function CocktailsPage() {
             <Box>
               <Typography id="inventory-heading" component="h2" variant="h2">Behind the bar</Typography>
               <Typography variant="body1" color="text.secondary" sx={{ mt: 1 }}>
-                Our bottle selection, organized by spirit.
+                Our bottle selection, organized by spirit. <Link color="secondary.main" href="#bitters-heading">Bitters guide</Link> · <Link color="secondary.main" href="#sweeteners-heading">Sweeteners &amp; garnishes</Link>
               </Typography>
             </Box>
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
@@ -470,7 +471,7 @@ export default function CocktailsPage() {
                 <Card component="section" key={group.category} sx={{ breakInside: 'avoid' }}>
                   <CardContent>
                     <Stack spacing={1.5}>
-                      <Typography component="h3" variant="h3" color="secondary.main">{group.category}</Typography>
+                      <Typography id={group.category === 'Sweeteners & garnishes' ? 'sweeteners-heading' : undefined} component="h3" variant="h3" color="secondary.main">{group.category}</Typography>
                       <Box component="ul" sx={{ m: 0, pl: 2.5, '& li + li': { mt: 1 } }}>
                         {group.bottles.map(bottle => (
                           <Typography component="li" variant="body2" key={bottle}>{bottle}</Typography>
@@ -493,7 +494,7 @@ export default function CocktailsPage() {
                       <Stack spacing={1}>
                         <Typography component="h4" variant="h3" color="secondary.main">{bitter.name}</Typography>
                         <Typography variant="body2">{bitter.profile}</Typography>
-                        <Typography variant="body2" color="text.secondary">Try in: {bitter.pairings}</Typography>
+                        <Typography variant="body2" color="text.secondary">Try in: {bitter.pairings.map((name, index) => (<Box component="span" key={name}>{index > 0 ? ', ' : ''}<Link color="secondary.main" href={`#${recipeId(name)}`}>{name}</Link></Box>))}</Typography>
                       </Stack>
                     </CardContent>
                   </Card>

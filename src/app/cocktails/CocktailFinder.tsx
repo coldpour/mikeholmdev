@@ -10,9 +10,9 @@ import Chip from '@mui/material/Chip'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { withBasePath } from '@/app/paths'
-import { RecipeCard, type Drink } from './RecipeCard'
+import { recipeId, RecipeCard, type Drink } from './RecipeCard'
 import { emptyFilters, filterGroups, matchesCocktail, type FilterKey, type Filters } from './cocktailFilters'
 
 type CocktailFinderProps = { signatures: Drink[]; classics: Drink[] }
@@ -32,6 +32,22 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
   const other = classics.filter(drink => matchesCocktail(drink, query, filters))
   const results = [...featured, ...other]
   const chosen = results.find(drink => drink.name === pick)
+
+  useEffect(() => {
+    function revealRecipe() {
+      const id = window.location.hash.slice(1)
+      if (!classics.some(drink => recipeId(drink.name) === id)) return
+      if (!document.getElementById(id)) {
+        setQuery('')
+        setFilters(emptyFilters)
+        setPick(null)
+        requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: 'start' })))
+      }
+    }
+    window.addEventListener('hashchange', revealRecipe)
+    revealRecipe()
+    return () => window.removeEventListener('hashchange', revealRecipe)
+  }, [classics])
 
   function toggle(key: FilterKey, value: string) {
     setFilters(current => ({
@@ -62,7 +78,7 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
       <Stack component="section" aria-labelledby="signature-heading" spacing={2.5}>
         <Typography id="signature-heading" component="h2" variant="h2">The signature three</Typography>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
-          {signatures.map(drink => <RecipeCard key={drink.name} drink={drink} featured href={detailHref(drink)} />)}
+          {signatures.map(drink => <RecipeCard key={drink.name} drink={drink} featured anchor href={detailHref(drink)} />)}
         </Box>
       </Stack>
       <Accordion
@@ -164,7 +180,7 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
         <Typography id="bar-heading" component="h2" variant="h2">{isFiltered ? 'Matching cocktails' : 'More from the bar'}</Typography>
         {displayed.length > 0 ? (
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
-            {displayed.map(drink => <RecipeCard key={drink.name} drink={drink} featured={signatures.some(signature => signature.name === drink.name)} href={detailHref(drink)} />)}
+            {displayed.map(drink => <RecipeCard key={drink.name} drink={drink} anchor={!signatures.some(signature => signature.name === drink.name)} featured={signatures.some(signature => signature.name === drink.name)} href={detailHref(drink)} />)}
           </Box>
         ) : (
           <Typography color="text.secondary" variant="body2">No matching cocktails. Remove a filter or clear your search.</Typography>
