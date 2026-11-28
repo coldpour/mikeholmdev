@@ -7,6 +7,10 @@ import AccordionSummary from '@mui/material/AccordionSummary'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Chip from '@mui/material/Chip'
+import Dialog from '@mui/material/Dialog'
+import DialogTitle from '@mui/material/DialogTitle'
+import DialogContent from '@mui/material/DialogContent'
+import DialogActions from '@mui/material/DialogActions'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
@@ -26,6 +30,7 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
   const [filters, setFilters] = useState<Filters>(emptyFilters)
   const [expanded, setExpanded] = useState(false)
   const [pick, setPick] = useState<string | null>(null)
+  const [surpriseOpen, setSurpriseOpen] = useState(false)
   const selectedCount = filterGroups.reduce((sum, group) => sum + filters[group.key].length, 0)
   const isFiltered = query.trim() !== '' || selectedCount > 0
   const featured = signatures.filter(drink => matchesCocktail(drink, query, filters))
@@ -69,6 +74,7 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
     if (!results.length) return
     const pool = results.length > 1 ? results.filter(drink => drink.name !== pick) : results
     setPick(pool[Math.floor(Math.random() * pool.length)].name)
+    setSurpriseOpen(true)
   }
 
   const displayed = isFiltered ? results : classics
@@ -157,12 +163,6 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
             <Typography role="status" variant="body2" color="text.secondary">
               {results.length} of {signatures.length + classics.length} cocktails{isFiltered ? ' match' : ' available'}
             </Typography>
-            {chosen && (
-              <Stack spacing={1}>
-                <Typography role="status" variant="overline">Your surprise pick</Typography>
-                <RecipeCard drink={chosen} featured href={detailHref(chosen)} />
-              </Stack>
-            )}
             {results.length === 0 && (
               <Typography variant="body2">No matching cocktails. Remove a filter or clear your search to see more options.</Typography>
             )}
@@ -186,6 +186,16 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
           <Typography color="text.secondary" variant="body2">No matching cocktails. Remove a filter or clear your search.</Typography>
         )}
       </Stack>
+      <Dialog open={surpriseOpen && Boolean(chosen)} onClose={() => setSurpriseOpen(false)} aria-labelledby="surprise-title" fullWidth maxWidth="xs" sx={{ '& .MuiDialog-paper': { m: { xs: 2, sm: 4 }, width: { xs: 'calc(100% - 32px)', sm: '100%' } } }}>
+        <DialogTitle id="surprise-title">Your surprise pick</DialogTitle>
+        <DialogContent dividers sx={{ p: { xs: 1.5, sm: 2 } }}>
+          {chosen && <RecipeCard drink={chosen} featured href={detailHref(chosen)} />}
+        </DialogContent>
+        <DialogActions sx={{ px: 2, py: 1.5 }}>
+          <Button color="secondary" onClick={surprise} disabled={results.length < 2} sx={{ textTransform: 'none' }}>Try another</Button>
+          <Button color="secondary" variant="contained" onClick={() => setSurpriseOpen(false)} sx={{ textTransform: 'none' }}>Close</Button>
+        </DialogActions>
+      </Dialog>
     </Stack>
   )
 }
