@@ -76,8 +76,8 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
   return (
     <Stack spacing={{ xs: 4, md: 6 }}>
       <Stack component="section" aria-labelledby="signature-heading" spacing={2.5}>
-        <Typography id="signature-heading" component="h2" variant="h2">The signature three</Typography>
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' }, gap: 2.5 }}>
+        <Typography id="signature-heading" component="h2" variant="h2">Signature cocktails</Typography>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(2, minmax(0, 1fr))' }, gap: 2.5 }}>
           {signatures.map(drink => <RecipeCard key={drink.name} drink={drink} featured anchor href={detailHref(drink)} />)}
         </Box>
       </Stack>
@@ -142,7 +142,7 @@ export function CocktailFinder({ signatures, classics }: CocktailFinderProps) {
                               color: selected ? 'background.paper' : 'text.primary',
                               bgcolor: selected ? 'secondary.main' : 'background.paper',
                               borderColor: 'divider',
-                              '&:hover, &.Mui-focusVisible': { bgcolor: selected ? 'secondary.main' : 'var(--cocktail-header)' }
+                              '&:hover, &.Mui-focusVisible': { bgcolor: selected ? 'secondary.main' : 'action.hover' }
                             }}
                           />
                         )

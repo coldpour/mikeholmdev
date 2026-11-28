@@ -9,7 +9,7 @@ import { cocktailPageColors } from '@/theme/cocktails'
 import { RecipeCard, type Drink } from '../RecipeCard'
 
 export const metadata: Metadata = {
-  title: 'Old-Fashioned | Thanksgiving Cocktail Menu',
+  title: 'Old-Fashioned | Cocktail Menu',
   description: 'Classic Old-Fashioned and autumn bitters combinations.',
   robots: { index: false, follow: false }
 }
@@ -50,7 +50,7 @@ const variations: Drink[] = [
     method
   },
   {
-    name: 'Thanksgiving Old-Fashioned',
+    name: 'Autumn Old-Fashioned',
     note: 'House pick · balanced autumn spice',
     ingredients: ['2 oz Russell’s Reserve Private Barrel bourbon', '¼ oz maple syrup', '1 dash black walnut bitters', '1 dash orange bitters', '1 dash Fee Brothers aromatic bitters'],
     method
@@ -65,7 +65,7 @@ export default function OldFashionedPage() {
           <Link href={withBasePath('/cocktails/#signature-heading')} color="secondary.main" sx={{ alignSelf: 'flex-start', py: 1, fontWeight: 700 }}>
             ← Back to cocktail menu
           </Link>
-          <Stack component="header" spacing={2} sx={{ alignItems: 'center', textAlign: 'center', borderBlock: 1, borderColor: 'var(--cocktail-gold)', bgcolor: 'var(--cocktail-header)', px: 2, py: { xs: 4, md: 6 } }}>
+          <Stack component="header" spacing={2} sx={{ alignItems: 'center', textAlign: 'center', borderBlock: 1, borderColor: 'divider', bgcolor: 'action.hover', px: 2, py: { xs: 4, md: 6 } }}>
             <Typography component="h1" variant="h1" sx={{ color: 'secondary.main', overflowWrap: 'anywhere' }}>Old-Fashioned</Typography>
             <Typography variant="body2">All variations are garnished with a Luxardo maraschino cherry.</Typography>
           </Stack>
@@ -77,11 +77,11 @@ export default function OldFashionedPage() {
           <Stack component="section" aria-labelledby="variations-heading" spacing={2.5}>
             <Typography id="variations-heading" component="h2" variant="h2">Black walnut bitters combinations</Typography>
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }, gap: 2.5 }}>
-              {variations.map(drink => <RecipeCard key={drink.name} drink={drink} featured={drink.name === 'Thanksgiving Old-Fashioned'} showMethod={false} />)}
+              {variations.map(drink => <RecipeCard key={drink.name} drink={drink} featured={drink.name === 'Autumn Old-Fashioned'} showMethod={false} />)}
             </Box>
           </Stack>
           <Box component="footer" sx={{ textAlign: 'center', borderTop: 1, borderColor: 'divider', pt: 3 }}>
-            <Link href={withBasePath('/cocktails/')} color="secondary.main">← Return to the full Thanksgiving menu</Link>
+            <Link href={withBasePath('/cocktails/')} color="secondary.main">← Return to the full cocktail menu</Link>
           </Box>
         </Stack>
       </Container>

@@ -43,6 +43,7 @@ export const filterGroups: { key: FilterKey; label: string; options: string[] }[
     "options": [
       "Lemon",
       "Lime",
+      "Blood orange",
       "Apple cider",
       "Lemonade",
       "Green juice",
@@ -67,6 +68,11 @@ export const emptyFilters: Filters = { spirit: [], flavor: [], ingredient: [] }
 
 // Recipe-specific tags distinguish base spirits from modifiers (e.g. Aperol in a Paper Plane).
 const tags: Record<string, Filters> = {
+  "Blood Orange Aperol Fizz": {"spirit":["Aperol"],"flavor":["Citrus","Bittersweet","Sparkling","Refreshing"],"ingredient":["Blood orange","Aperol","Lemon","Club soda"]},
+  "Bebbo": {"spirit":["Gin"],"flavor":["Citrus","Sour","Floral"],"ingredient":["Blood orange","Lemon","Honey"]},
+  "Blood Orange Whiskey Sour": {"spirit":["Bourbon","Rye"],"flavor":["Citrus","Sour"],"ingredient":["Blood orange","Lemon","Simple syrup","Bitters"]},
+  "Blood Orange Margarita": {"spirit":["Tequila"],"flavor":["Citrus","Sour","Refreshing"],"ingredient":["Blood orange","Lime","Triple sec","Simple syrup"]},
+  "Crimson Hour": {"spirit":["Gin"],"flavor":["Citrus","Bittersweet","Floral","Sour"],"ingredient":["Blood orange","Aperol","Elderflower","Lemon"]},
   "Bitters & Soda": { spirit: ["No base spirit"], flavor: ["Refreshing","Sparkling","Bittersweet","Citrus"], ingredient: ["Bitters","Club soda","Lemon","Lime","Simple syrup"] },
   "Paper Plane": { spirit: ["Bourbon"], flavor: ["Citrus","Bittersweet"], ingredient: ["Lemon","Aperol","Amaro"] },
   "Old-Fashioned": { spirit: ["Bourbon","Rye"], flavor: ["Spirit-forward","Sweet","Spiced"], ingredient: ["Maple","Simple syrup","Bitters"] },

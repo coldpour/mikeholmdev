@@ -11,18 +11,12 @@ import { CocktailFinder } from './CocktailFinder'
 import { recipeId, RecipeCard, type Drink } from './RecipeCard'
 
 export const metadata: Metadata = {
-  title: 'Thanksgiving Cocktail Menu',
-  description: 'Thanksgiving cocktails and recipes for our gathering.',
+  title: 'Cocktail Menu',
+  description: 'House cocktails, coffee, tea and bar inventory.',
   robots: { index: false, follow: false }
 }
 
 const signatures: Drink[] = [
-  {
-    name: 'Paper Plane',
-    note: 'Bright · bittersweet · bourbon',
-    ingredients: ['¾ oz bourbon', '¾ oz Aperol', '¾ oz Amaro Nonino', '¾ oz fresh lemon juice'],
-    method: 'Shake with ice and strain into a coupe.'
-  },
   {
     name: 'Old-Fashioned',
     note: 'Rich · timeless · spirit-forward',
@@ -34,15 +28,80 @@ const signatures: Drink[] = [
     ],
     method: 'Stir with ice and serve over a large ice cube. Try maple syrup with black walnut bitters for an autumn twist.'
   },
+{
+  "name": "Crimson Hour",
+  "note": "House signature · bittersweet · bright citrus",
+  "ingredients": [
+    "1½ oz gin",
+    "½ oz Aperol",
+    "¼ oz St-Germain",
+    "1 oz fresh blood orange juice",
+    "½ oz fresh lemon juice",
+    "Blood orange wedge (optional)"
+  ],
+  "method": "Shake with ice and fine-strain into a coupe. Taste before adding any syrup."
+}
+]
+
+const classics: Drink[] = [
+{
+  "name": "Blood Orange Margarita",
+  "note": "Tart · juicy · agave",
+  "ingredients": [
+    "2 oz reposado tequila",
+    "½ oz triple sec",
+    "1 oz blood orange juice",
+    "¾ oz lime juice",
+    "¼ oz simple syrup (optional)"
+  ],
+  "method": "Shake with ice and strain over fresh ice. Garnish with a blood orange wedge if desired."
+},
+{
+  "name": "Blood Orange Whiskey Sour",
+  "note": "Rich · tart · berry-like citrus",
+  "ingredients": [
+    "2 oz bourbon or rye",
+    "1 oz blood orange juice",
+    "½ oz lemon juice",
+    "½ oz simple syrup",
+    "1 dash aromatic bitters"
+  ],
+  "method": "Shake with ice and strain over a large cube."
+},
+{
+  "name": "Bebbo",
+  "note": "Botanical · honey · citrus",
+  "ingredients": [
+    "1½ oz gin",
+    "½ oz blood orange juice",
+    "½ oz lemon juice",
+    "½ oz honey syrup"
+  ],
+  "method": "Shake with ice and strain into a coupe."
+},
+{
+  "name": "Blood Orange Aperol Fizz",
+  "note": "Light · bittersweet · sparkling",
+  "ingredients": [
+    "1½ oz Aperol",
+    "1 oz blood orange juice",
+    "¼ oz lemon juice",
+    "3 oz club soda"
+  ],
+  "method": "Build over ice and stir gently."
+},
+  {
+    name: 'Paper Plane',
+    note: 'Bright · bittersweet · bourbon',
+    ingredients: ['¾ oz bourbon', '¾ oz Aperol', '¾ oz Amaro Nonino', '¾ oz fresh lemon juice'],
+    method: 'Shake with ice and strain into a coupe.'
+  },
   {
     name: 'Broken Plane',
     note: 'Floral · citrusy · gin',
     ingredients: ['¾ oz gin', '¾ oz St-Germain', '¾ oz Aperol', '¾ oz fresh lemon juice'],
     method: 'Shake with ice and strain into a coupe.'
-  }
-]
-
-const classics: Drink[] = [
+  },
   {
     name: 'Bitters & Soda',
     note: 'Very low alcohol · dry · sparkling',
@@ -151,6 +210,8 @@ const classics: Drink[] = [
   }
 ]
 
+const bloodOrangeSoda: Drink = { name: 'Blood Orange Soda', note: 'Alcohol-free · citrus · sparkling', ingredients: ['2 oz blood orange juice', '½ oz lime juice', '3 oz club soda', '¼ oz simple syrup (optional)'], method: 'Build over ice and stir gently.' }
+
 const zeroProof: Drink = {
   name: 'Zero-Proof Harvest Fizz',
   note: 'Alcohol-free',
@@ -222,7 +283,7 @@ const zeroProofDrinks = [
       'Lemonade',
       'Spindrift — Lemon, Lime, Blood Orange Tangerine',
       'Orange juice',
-      'Fresh lemons and limes',
+      'Fresh lemons, limes and blood oranges',
       'Suja Mighty Dozen Green Juice',
       'Club soda',
       'Oat milk'
@@ -348,9 +409,9 @@ export default function CocktailsPage() {
     <Box component="main" sx={{ ...cocktailPageColors, minHeight: '100vh', bgcolor: 'background.default', color: 'text.primary', py: { xs: 3, sm: 5, md: 8 } }}>
       <Container maxWidth="lg">
         <Stack spacing={{ xs: 4, md: 6 }} sx={{ '& [id]': { scrollMarginTop: '72px' } }}>
-          <Stack component="header" spacing={2} sx={{ alignItems: 'center', textAlign: 'center', borderBlock: 1, borderColor: 'var(--cocktail-gold)', bgcolor: 'var(--cocktail-header)', px: 1, py: { xs: 4, md: 6 } }}>
-            <Typography component="h1" variant="h1" sx={{ overflowWrap: 'anywhere', maxWidth: '100%', color: 'secondary.main' }}>Thanksgiving</Typography>
-            <Typography component="p" variant="h2" color="text.primary">Cocktail Menu</Typography>
+          <Stack component="header" spacing={2} sx={{ alignItems: 'center', textAlign: 'center', borderBlock: 1, borderColor: 'divider', bgcolor: 'action.hover', px: 1, py: { xs: 4, md: 6 } }}>
+            <Typography component="h1" variant="h1" sx={{ overflowWrap: 'anywhere', maxWidth: '100%', color: 'secondary.main' }}>Cocktail Menu</Typography>
+
           </Stack>
           <Box
             component="nav"
@@ -389,7 +450,7 @@ export default function CocktailsPage() {
                   typography: { xs: 'caption', sm: 'body2' },
                   whiteSpace: 'nowrap',
                   borderRadius: 1,
-                  '&:hover': { bgcolor: 'var(--cocktail-header)' },
+                  '&:hover': { bgcolor: 'action.hover' },
                   '&:focus-visible': { outline: '2px solid', outlineColor: 'primary.main', outlineOffset: -2 }
                 }}
               >
@@ -402,6 +463,7 @@ export default function CocktailsPage() {
           <Stack component="section" aria-labelledby="zero-heading" spacing={2.5}>
             <Typography id="zero-heading" component="h2" variant="h2">Zero-proof</Typography>
             <RecipeCard drink={zeroProof} />
+            <RecipeCard drink={bloodOrangeSoda} />
             <Stack component="section" aria-labelledby="coffee-heading" spacing={2}>
               <Box>
                 <Typography id="coffee-heading" component="h3" variant="h3">Coffee &amp; espresso</Typography>
@@ -503,7 +565,7 @@ export default function CocktailsPage() {
             </Stack>
           </Stack>
           <Stack component="footer" spacing={1} sx={{ textAlign: 'center', borderTop: 1, borderColor: 'divider', pt: 3 }}>
-            <Typography variant="body1">We’re grateful for your company! Thanks for celebrating with us</Typography>
+            <Typography variant="body1">Cheers!</Typography>
           </Stack>
         </Stack>
       </Container>
