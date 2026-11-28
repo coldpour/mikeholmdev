@@ -253,14 +253,13 @@ const coffeeMenu: CoffeeDrink[] = [
 
 const teaMenu = [
   {
-    category: 'Green, black & pu-erh tea',
+    category: 'Caffeinated Tea',
     items: [
       'Green tea',
       'Stash English Breakfast',
       'Smith Changwon 7801 Shu (ripe) Pu-erh',
       'Smith Mengsong Zheng (raw) Pu-erh'
     ],
-    note: 'Contains caffeine.'
   },
   {
     category: 'Herbal tea & coffee alternatives',
@@ -495,7 +494,7 @@ export default function CocktailsPage() {
                             <Typography component="li" variant="body2" key={item}>{item}</Typography>
                           ))}
                         </Box>
-                        <Typography variant="body2" color="text.secondary">{group.note}</Typography>
+                        {group.note && <Typography variant="body2" color="text.secondary">{group.note}</Typography>}
                       </Stack>
                     </CardContent>
                   </Card>
