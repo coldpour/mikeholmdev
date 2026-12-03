@@ -14,6 +14,17 @@ export type Project = CaseStudyContent & {
 
 export const projects: Project[] = [
   {
+    "slug": "podcast-story-mode",
+    "homepageGroup": "featured",
+    "company": "Interaction design",
+    "cardTitle": "Making story podcasts easier to replay in CarPlay",
+    "eyebrow": "Mobile and in-car UX · Draft case study",
+    "title": "Podcasts should be as easy to replay as an album",
+    "role": "Competitive UX analysis, interaction design and playback state modeling",
+    "summary": "A family listening problem reveals why podcast episode management needs an opt-in Story Mode.",
+    "body": []
+  },
+  {
     slug: 'mobile-shopping-filters',
     homepageGroup: 'featured',
     company: 'Interaction design',
