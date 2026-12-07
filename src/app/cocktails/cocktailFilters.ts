@@ -43,9 +43,6 @@ export const filterGroups: { key: FilterKey; label: string; options: string[] }[
     "options": [
       "Lemon",
       "Lime",
-      "Blood orange",
-      "Apple cider",
-      "Lemonade",
       "Green juice",
       "Club soda",
       "Spindrift",
@@ -68,11 +65,6 @@ export const emptyFilters: Filters = { spirit: [], flavor: [], ingredient: [] }
 
 // Recipe-specific tags distinguish base spirits from modifiers (e.g. Aperol in a Paper Plane).
 const tags: Record<string, Filters> = {
-  "Blood Orange Aperol Fizz": {"spirit":["Aperol"],"flavor":["Citrus","Bittersweet","Sparkling","Refreshing"],"ingredient":["Blood orange","Aperol","Lemon","Club soda"]},
-  "Bebbo": {"spirit":["Gin"],"flavor":["Citrus","Sour","Floral"],"ingredient":["Blood orange","Lemon","Honey"]},
-  "Blood Orange Whiskey Sour": {"spirit":["Bourbon","Rye"],"flavor":["Citrus","Sour"],"ingredient":["Blood orange","Lemon","Simple syrup","Bitters"]},
-  "Blood Orange Margarita": {"spirit":["Tequila"],"flavor":["Citrus","Sour","Refreshing"],"ingredient":["Blood orange","Lime","Triple sec","Simple syrup"]},
-  "Crimson Hour": {"spirit":["Gin"],"flavor":["Citrus","Bittersweet","Floral","Sour"],"ingredient":["Blood orange","Aperol","Elderflower","Lemon"]},
   "Bitters & Soda": { spirit: ["No base spirit"], flavor: ["Refreshing","Sparkling","Bittersweet","Citrus"], ingredient: ["Bitters","Club soda","Lemon","Lime","Simple syrup"] },
   "Paper Plane": { spirit: ["Bourbon"], flavor: ["Citrus","Bittersweet"], ingredient: ["Lemon","Aperol","Amaro"] },
   "Old-Fashioned": { spirit: ["Bourbon","Rye"], flavor: ["Spirit-forward","Sweet","Spiced"], ingredient: ["Maple","Simple syrup","Bitters"] },
@@ -90,11 +82,7 @@ const tags: Record<string, Filters> = {
   "Canchánchara": { spirit: ["Rum"], flavor: ["Citrus","Sweet","Sour"], ingredient: ["Lime","Honey"] },
   "Tequila Ranch Water": { spirit: ["Tequila"], flavor: ["Refreshing","Sparkling","Citrus"], ingredient: ["Lime","Club soda","Spindrift"] },
   "Green Garden Gimlet": { spirit: ["Gin"], flavor: ["Herbal","Citrus","Refreshing","Sour"], ingredient: ["Lime","Green juice","Simple syrup","Bitters"] },
-  "French 75-ish": { spirit: ["Gin"], flavor: ["Sparkling","Refreshing","Citrus"], ingredient: ["Lemon","Apple cider","Simple syrup"] },
-  "Harvest Rum Fizz": { spirit: ["Rum"], flavor: ["Refreshing","Sparkling","Citrus"], ingredient: ["Apple cider","Lemon","Club soda"] },
   "Elderflower Spritz": { spirit: ["Elderflower liqueur"], flavor: ["Floral","Sparkling","Refreshing","Citrus"], ingredient: ["Elderflower","Lemon","Club soda","Spindrift"] },
-  "Vodka Lemonade": { spirit: ["Vodka"], flavor: ["Citrus","Refreshing","Sweet","Sparkling"], ingredient: ["Lemon","Lemonade","Club soda"] },
-  "Aperol Cider Spritz": { spirit: ["Aperol"], flavor: ["Bittersweet","Sparkling","Refreshing"], ingredient: ["Aperol","Apple cider","Club soda"] }
 }
 
 function normalize(text: string) {
