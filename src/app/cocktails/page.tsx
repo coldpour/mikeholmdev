@@ -39,6 +39,56 @@ const signatures: Drink[] = [
 
 const classics: Drink[] = [
   {
+    "name": "Garibaldi",
+    "note": "Bittersweet · juicy · refreshing",
+    "ingredients": [
+      "1½ oz Campari",
+      "4 oz orange juice"
+    ],
+    "method": "Whisk or froth the orange juice if desired. Pour over Campari and ice, then stir gently."
+  },
+  {
+    "name": "Campari & Soda",
+    "note": "Bitter · dry · sparkling",
+    "ingredients": [
+      "1½ oz Campari",
+      "3 oz club soda"
+    ],
+    "method": "Build over ice and stir gently."
+  },
+  {
+    "name": "Screwdriver",
+    "note": "Juicy · citrus · refreshing",
+    "ingredients": [
+      "1½ oz vodka",
+      "4 oz orange juice"
+    ],
+    "method": "Build over ice and stir."
+  },
+  {
+    "name": "Jasmine",
+    "note": "Tart · botanical · bittersweet",
+    "ingredients": [
+      "1½ oz gin",
+      "¼ oz Campari",
+      "¼ oz triple sec",
+      "¾ oz fresh lemon juice"
+    ],
+    "method": "Shake with ice and strain into a chilled coupe."
+  },
+  {
+    "name": "Campari Margarita",
+    "note": "Tart · bittersweet · agave",
+    "ingredients": [
+      "1½ oz blanco tequila",
+      "½ oz Campari",
+      "½ oz triple sec",
+      "¾ oz fresh lime juice",
+      "¼ oz simple syrup (optional)"
+    ],
+    "method": "Shake with ice and strain over fresh ice."
+  },
+  {
     name: 'Green Garden Gimlet',
     note: 'Herbal · tart · green juice',
     ingredients: ['1½ oz gin', '1½ oz Suja Mighty Dozen Green Juice', '½ oz fresh lime juice', '¼ oz simple syrup (optional)', '1 dash Scrappy’s celery bitters (optional)'],
@@ -92,7 +142,7 @@ const classics: Drink[] = [
   },
   {
     name: 'Margarita',
-    ingredients: ['2 oz reposado tequila', '¾ oz triple sec', '¾ oz fresh lime juice', '¼ oz simple syrup (optional)'],
+    ingredients: ['2 oz blanco tequila (or reposado)', '¾ oz triple sec', '¾ oz fresh lime juice', '¼ oz simple syrup (optional)'],
     method: 'Shake with ice and serve over fresh ice. Lemon juice also works if limes run out.'
   },
   {
@@ -115,7 +165,7 @@ const classics: Drink[] = [
   {
     name: 'Tequila Ranch Water',
     note: 'Light · sparkling · citrus',
-    ingredients: ['1½ oz reposado tequila', '½ oz fresh lime juice', '3–4 oz club soda or lime Spindrift'],
+    ingredients: ['1½ oz blanco tequila (or reposado)', '½ oz fresh lime juice', '3–4 oz club soda or lime Spindrift'],
     method: 'Build over ice and stir gently.'
   },
 
@@ -249,11 +299,11 @@ const inventory = [
   },
   {
     category: 'Gin, vodka & tequila',
-    bottles: ['Bombay Sapphire Gin', 'Grey Goose Vodka', 'Calabazos Reposado Tequila']
+    bottles: ['Bombay Sapphire Gin', 'Grey Goose Vodka', 'Blanco tequila', 'Calabazos Reposado Tequila (about ¼ bottle remaining)']
   },
   {
     category: 'Liqueurs & aperitifs',
-    bottles: ['Amaro Nonino', 'J. Brant Triple Sec', 'Kahlúa', 'St-Germain', 'Aperol']
+    bottles: ['Amaro Nonino', 'J. Brant Triple Sec', 'Kahlúa', 'St-Germain', 'Aperol', 'Campari']
   },
   {
     category: 'Sweeteners & garnishes',
