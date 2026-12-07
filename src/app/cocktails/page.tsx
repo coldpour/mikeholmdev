@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography'
 import type { Metadata } from 'next'
 import { cocktailPageColors } from '@/theme/cocktails'
 import { CocktailFinder } from './CocktailFinder'
-import { recipeId, RecipeCard, type Drink } from './RecipeCard'
+import { recipeId, type Drink } from './RecipeCard'
 
 export const metadata: Metadata = {
   title: 'Cocktail Menu',
@@ -28,19 +28,13 @@ const signatures: Drink[] = [
     ],
     method: 'Stir with ice and serve over a large ice cube. Try maple syrup with black walnut bitters for an autumn twist.'
   },
-{
-  "name": "Crimson Hour",
-  "note": "Bittersweet · bright citrus",
-  "ingredients": [
-    "1½ oz gin",
-    "½ oz Aperol",
-    "¼ oz St-Germain",
-    "1 oz fresh blood orange juice",
-    "½ oz fresh lemon juice",
-    "Blood orange wedge (optional)"
-  ],
-  "method": "Shake with ice and fine-strain into a coupe. Taste before adding any syrup."
-}
+
+  {
+    name: 'Paper Plane',
+    note: 'Bright · bittersweet · bourbon',
+    ingredients: ['¾ oz bourbon', '¾ oz Aperol', '¾ oz Amaro Nonino', '¾ oz fresh lemon juice'],
+    method: 'Shake with ice and strain into a coupe.'
+  },
 ]
 
 const classics: Drink[] = [
@@ -50,58 +44,11 @@ const classics: Drink[] = [
     ingredients: ['1½ oz gin', '1½ oz Suja Mighty Dozen Green Juice', '½ oz fresh lime juice', '¼ oz simple syrup (optional)', '1 dash Scrappy’s celery bitters (optional)'],
     method: 'Shake with ice and strain into a chilled glass.'
   },
-{
-  "name": "Blood Orange Margarita",
-  "note": "Tart · juicy · agave",
-  "ingredients": [
-    "2 oz reposado tequila",
-    "½ oz triple sec",
-    "1 oz blood orange juice",
-    "¾ oz lime juice",
-    "¼ oz simple syrup (optional)"
-  ],
-  "method": "Shake with ice and strain over fresh ice. Garnish with a blood orange wedge if desired."
-},
-{
-  "name": "Blood Orange Whiskey Sour",
-  "note": "Rich · tart · berry-like citrus",
-  "ingredients": [
-    "2 oz bourbon or rye",
-    "1 oz blood orange juice",
-    "½ oz lemon juice",
-    "½ oz simple syrup",
-    "1 dash aromatic bitters"
-  ],
-  "method": "Shake with ice and strain over a large cube."
-},
-{
-  "name": "Bebbo",
-  "note": "Botanical · honey · citrus",
-  "ingredients": [
-    "1½ oz gin",
-    "½ oz blood orange juice",
-    "½ oz lemon juice",
-    "½ oz honey syrup"
-  ],
-  "method": "Shake with ice and strain into a coupe."
-},
-{
-  "name": "Blood Orange Aperol Fizz",
-  "note": "Light · bittersweet · sparkling",
-  "ingredients": [
-    "1½ oz Aperol",
-    "1 oz blood orange juice",
-    "¼ oz lemon juice",
-    "3 oz club soda"
-  ],
-  "method": "Build over ice and stir gently."
-},
-  {
-    name: 'Paper Plane',
-    note: 'Bright · bittersweet · bourbon',
-    ingredients: ['¾ oz bourbon', '¾ oz Aperol', '¾ oz Amaro Nonino', '¾ oz fresh lemon juice'],
-    method: 'Shake with ice and strain into a coupe.'
-  },
+
+
+
+
+
   {
     name: 'Broken Plane',
     note: 'Floral · citrusy · gin',
@@ -171,37 +118,21 @@ const classics: Drink[] = [
     ingredients: ['1½ oz reposado tequila', '½ oz fresh lime juice', '3–4 oz club soda or lime Spindrift'],
     method: 'Build over ice and stir gently.'
   },
-  {
-    name: 'French 75-ish',
-    ingredients: ['1 oz gin', '½ oz lemon juice', '¼ oz simple syrup', '2–3 oz sparkling cider'],
-    method: 'Shake the first three ingredients with ice, strain and top with cider.'
-  },
-  {
-    name: 'Harvest Rum Fizz',
-    ingredients: ['1½ oz gold or Myers’s dark rum', '½ oz lemon juice', '3 oz sparkling cider'],
-    method: 'Build over ice. Add club soda if desired.'
-  },
+
+
   {
     name: 'Elderflower Spritz',
     ingredients: ['1 oz St-Germain', '½ oz lemon juice', '3 oz club soda or Spindrift'],
     method: 'Build over ice and stir gently.'
   },
-  {
-    name: 'Vodka Lemonade',
-    ingredients: ['1½ oz vodka', '4 oz lemonade', 'Splash of club soda'],
-    method: 'Build over ice and stir gently.'
-  },
+
   {
     name: 'Gold Rush',
     note: 'Rich · bright · honeyed',
     ingredients: ['2 oz bourbon', '¾ oz lemon juice', '¾ oz honey syrup'],
     method: 'Shake with ice and strain over a large ice cube.'
   },
-  {
-    name: 'Aperol Cider Spritz',
-    ingredients: ['1½ oz Aperol', '3 oz sparkling cider', '1 oz club soda'],
-    method: 'Build over ice and stir gently.'
-  },
+
   {
     name: 'Bitters & Soda',
     note: 'Very low alcohol · dry · sparkling',
@@ -209,15 +140,6 @@ const classics: Drink[] = [
     method: 'Build over ice and stir gently. Contains alcohol from cocktail bitters; not zero-proof.'
   }
 ]
-
-const bloodOrangeSoda: Drink = { name: 'Blood Orange Soda', note: 'Alcohol-free · citrus · sparkling', ingredients: ['2 oz blood orange juice', '½ oz lime juice', '3 oz club soda', '¼ oz simple syrup (optional)'], method: 'Build over ice and stir gently.' }
-
-const zeroProof: Drink = {
-  name: 'Zero-Proof Harvest Fizz',
-  note: 'Alcohol-free',
-  ingredients: ['2 oz lemonade', '3 oz nonalcoholic sparkling cider', '1 oz club soda'],
-  method: 'Pour over ice, stir gently and adjust to taste.'
-}
 
 const sections = [
   { id: 'signature-heading', label: 'Signature', fullLabel: 'Signature cocktails' },
@@ -279,10 +201,9 @@ const zeroProofDrinks = [
   {
     category: 'Mixers & juices',
     items: [
-      'Lemonade',
       'Spindrift — Lemon, Lime, Blood Orange Tangerine',
       'Orange juice',
-      'Fresh lemons, limes and blood oranges',
+      'Fresh lemons and limes',
       'Suja Mighty Dozen Green Juice',
       'Club soda',
       'Oat milk'
@@ -297,10 +218,6 @@ const zeroProofDrinks = [
       'Blue Moon Non-Alcoholic',
       'Fremont NA IPA'
     ]
-  },
-  {
-    category: 'Apple cider',
-    items: ['Still apple cider', 'Sparkling apple cider']
   },
   {
     category: 'BUBBL’R antioxidant sparkling water',
@@ -351,15 +268,15 @@ const inventory = [
 ]
 
 const bittersGuide = [
-  { name: 'Angostura aromatic', profile: 'Classic warm spice and herbal bitterness', pairings: ["Old-Fashioned","Harvest Rum Fizz","Hot Toddy"] },
+  { name: 'Angostura aromatic', profile: 'Classic warm spice and herbal bitterness', pairings: ["Old-Fashioned","Hot Toddy"] },
   { name: 'Fee Brothers aromatic', profile: 'Cinnamon-forward baking spice', pairings: ["Old-Fashioned","Sweet & Spicy Rum Toddy"] },
-  { name: 'Scrappy’s Aromatic', profile: 'Balanced spice and dry bitterness', pairings: ["Old-Fashioned","Harvest Rum Fizz","Bitters & Soda"] },
-  { name: 'The Bitter Housewife Aromatic', profile: 'Dried cherry, ginger, walnut and warm baking spice', pairings: ["Old-Fashioned","Harvest Rum Fizz"] },
+  { name: 'Scrappy’s Aromatic', profile: 'Balanced spice and dry bitterness', pairings: ["Old-Fashioned","Bitters & Soda"] },
+  { name: 'The Bitter Housewife Aromatic', profile: 'Dried cherry, ginger, walnut and warm baking spice', pairings: ["Old-Fashioned"] },
   { name: 'Angostura orange', profile: 'Spiced orange and citrus peel', pairings: ["Old-Fashioned","Margarita","Gimlet"] },
   { name: 'Scrappy’s Orange', profile: 'Fragrant fresh orange peel and gentian bitterness', pairings: ["Margarita","Gimlet","Broken Plane","Old-Fashioned"] },
   { name: 'Peychaud’s', profile: 'Floral, lightly sweet anise', pairings: ["Rye Sazerac-style","Bitters & Soda"] },
-  { name: 'Scrappy’s Orleans', profile: 'Anise, citrus, cinnamon and floral finish', pairings: ["Rye Sazerac-style","Old-Fashioned","Harvest Rum Fizz"] },
-  { name: 'Black walnut', profile: 'Earthy, toasted nuts', pairings: ["Old-Fashioned","Harvest Rum Fizz"] },
+  { name: 'Scrappy’s Orleans', profile: 'Anise, citrus, cinnamon and floral finish', pairings: ["Rye Sazerac-style","Old-Fashioned"] },
+  { name: 'Black walnut', profile: 'Earthy, toasted nuts', pairings: ["Old-Fashioned"] },
   { name: 'Scrappy’s Celery', profile: 'Dry, savory, green and vegetal', pairings: ["Green Garden Gimlet","Margarita","Tequila Ranch Water"] }
 ]
 
@@ -461,8 +378,6 @@ export default function CocktailsPage() {
           <CocktailFinder signatures={signatures} classics={classics} />
           <Stack component="section" aria-labelledby="zero-heading" spacing={2.5}>
             <Typography id="zero-heading" component="h2" variant="h2">Zero-proof</Typography>
-            <RecipeCard drink={zeroProof} />
-            <RecipeCard drink={bloodOrangeSoda} />
             <Stack component="section" aria-labelledby="coffee-heading" spacing={2}>
               <Box>
                 <Typography id="coffee-heading" component="h3" variant="h3">Coffee &amp; espresso</Typography>
