@@ -15,6 +15,7 @@ export const filterGroups: { key: FilterKey; label: string; options: string[] }[
       "Vodka",
       "Rum",
       "Aperol",
+      "Campari",
       "Elderflower liqueur",
       "No base spirit"
     ]
@@ -44,6 +45,7 @@ export const filterGroups: { key: FilterKey; label: string; options: string[] }[
       "Lemon",
       "Lime",
       "Green juice",
+      "Orange juice",
       "Club soda",
       "Spindrift",
       "Honey",
@@ -51,6 +53,7 @@ export const filterGroups: { key: FilterKey; label: string; options: string[] }[
       "Simple syrup",
       "Elderflower",
       "Aperol",
+      "Campari",
       "Amaro",
       "Triple sec",
       "Bitters",
@@ -65,6 +68,11 @@ export const emptyFilters: Filters = { spirit: [], flavor: [], ingredient: [] }
 
 // Recipe-specific tags distinguish base spirits from modifiers (e.g. Aperol in a Paper Plane).
 const tags: Record<string, Filters> = {
+  "Garibaldi": { spirit: ["Campari"], flavor: ["Citrus","Bittersweet","Refreshing"], ingredient: ["Campari","Orange juice"] },
+  "Campari & Soda": { spirit: ["Campari"], flavor: ["Bittersweet","Sparkling","Refreshing"], ingredient: ["Campari","Club soda"] },
+  "Screwdriver": { spirit: ["Vodka"], flavor: ["Citrus","Sweet","Refreshing"], ingredient: ["Orange juice"] },
+  "Jasmine": { spirit: ["Gin"], flavor: ["Citrus","Sour","Bittersweet"], ingredient: ["Campari","Triple sec","Lemon"] },
+  "Campari Margarita": { spirit: ["Tequila"], flavor: ["Citrus","Sour","Bittersweet"], ingredient: ["Campari","Triple sec","Lime","Simple syrup"] },
   "Bitters & Soda": { spirit: ["No base spirit"], flavor: ["Refreshing","Sparkling","Bittersweet","Citrus"], ingredient: ["Bitters","Club soda","Lemon","Lime","Simple syrup"] },
   "Paper Plane": { spirit: ["Bourbon"], flavor: ["Citrus","Bittersweet"], ingredient: ["Lemon","Aperol","Amaro"] },
   "Old-Fashioned": { spirit: ["Bourbon","Rye"], flavor: ["Spirit-forward","Sweet","Spiced"], ingredient: ["Maple","Simple syrup","Bitters"] },
